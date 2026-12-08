@@ -6,15 +6,15 @@
 <title>Dra. Thamara Cordeiro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
 <style>
 :root{
-  --g1:#fff4de;
-  --g2:#f1d4a4;
+  --g1:#fff8ea;
+  --g2:#f5d59c;
   --g3:#c9975a;
-  --tx:#fff8ec;
-  --mut:#f4e3c8;
-  --line:rgba(255,244,222,.32);
+  --tx:#fffaf0;
+  --mut:#f5e4c6;
+  --line:rgba(255,244,222,.34);
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -24,22 +24,21 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);background:#6a3c11;scroll-b
 *{box-sizing:border-box;margin:0}
 body{
   background:
-    radial-gradient(65vw 55vw at 78% 8%,rgba(226,162,80,.55),transparent 72%) no-repeat,
-    radial-gradient(55vw 50vw at 15% 45%,rgba(214,150,72,.35),transparent 72%) no-repeat,
-    radial-gradient(60vw 55vw at 85% 85%,rgba(222,158,78,.4),transparent 72%) no-repeat,
-    linear-gradient(180deg,#94591c 0%,#7d4a15 50%,#65380e 100%);
+    radial-gradient(65vw 55vw at 78% 8%,rgba(235,172,88,.62),transparent 72%) no-repeat,
+    radial-gradient(55vw 50vw at 15% 45%,rgba(214,150,72,.38),transparent 72%) no-repeat,
+    radial-gradient(60vw 55vw at 85% 85%,rgba(222,158,78,.42),transparent 72%) no-repeat,
+    linear-gradient(180deg,#9c5e1e 0%,#7d4a15 50%,#65380e 100%);
   color:var(--tx);
   font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased
 }
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#94591c;z-index:60}
-#aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(45vw 45vw at 35% 30%,rgba(245,196,118,.14),transparent 70%);animation:aura 20s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#9c5e1e;z-index:60}
+#aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(45vw 45vw at 35% 30%,rgba(245,196,118,.16),transparent 70%);animation:aura 20s ease-in-out infinite alternate}
 @keyframes aura{to{transform:translate3d(6%,5%,0)}}
 
-/* Tipografia Poiret One limpa e legível */
 h1,h2,h3,.d{font-family:'Poiret One',sans-serif;font-weight:400;letter-spacing:.06em;line-height:1.05;color:var(--g1)}
-p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.25)}
+p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.28)}
 .gt{color:var(--g1)!important}
 :focus-visible{outline:2px solid var(--g1);outline-offset:4px}
 
@@ -49,14 +48,14 @@ p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.25)}
 #cd{width:6px;height:6px;margin:-3px;background:var(--g1)}
 #cr{width:40px;height:40px;margin:-20px;border:1px solid rgba(255,244,222,.55);transition:width .3s,height .3s,margin .3s,background .3s}
 #cr.h{width:74px;height:74px;margin:-37px;background:rgba(255,244,222,.1)}
-@media(hover:hover) and (pointer-events:fine){#cd,#cr{display:block}}
+@media(hover:hover) and (pointer:fine){#cd,#cr{display:block}}
 
 header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,52px);transition:transform .5s}
 header.hide{transform:translateY(-120%)}
-.logo{font:400 22px 'Poiret One',sans-serif;letter-spacing:.08em;text-decoration:none;color:var(--g1);border:1px solid rgba(255,244,222,.45);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:rgba(65,35,10,.35);backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
-.logo:hover{background:rgba(255,244,222,.15);border-color:var(--g1)}
+.logo{font:400 22px 'Poiret One',sans-serif;letter-spacing:.08em;text-decoration:none;color:var(--g1);border:1px solid rgba(255,244,222,.5);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:rgba(65,35,10,.42);backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
+.logo:hover{background:rgba(255,244,222,.18);border-color:var(--g1)}
 
-/* Botões padrão */
+/* Botões padrão mais firmes e legíveis */
 .btn{
   position:relative;
   overflow:hidden;
@@ -64,32 +63,32 @@ header.hide{transform:translateY(-120%)}
   align-items:center;
   justify-content:center;
   gap:10px;
-  font:400 16px 'Poiret One',sans-serif;
+  font:600 13px 'Cinzel',serif;
   letter-spacing:.14em;
   text-transform:uppercase;
-  color:#3d2108;
+  color:#381c06;
   text-decoration:none;
-  background:linear-gradient(180deg,#fffaf0 0%,#f1d4a4 100%);
+  background:linear-gradient(180deg,#fffdf8 0%,#f1d4a4 100%);
   border:1.5px solid #fff;
   border-radius:999px;
-  padding:15px 34px;
-  box-shadow:0 8px 22px rgba(35,16,3,.32),inset 0 1px 0 #fff;
+  padding:15px 32px;
+  box-shadow:0 8px 22px rgba(35,16,3,.34),inset 0 1px 0 #fff;
   transition:transform .25s ease,box-shadow .25s ease
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(35,16,3,.42),inset 0 1px 0 #fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(35,16,3,.44),inset 0 1px 0 #fff}
 .btn:active{transform:scale(.97)}
 .btn.o{
-  background:rgba(52,27,7,.62);
+  background:rgba(52,27,7,.68);
   color:var(--g1);
   border:1.5px solid var(--g1);
   backdrop-filter:blur(8px);
-  box-shadow:0 6px 18px rgba(35,16,3,.28)
+  box-shadow:0 6px 18px rgba(35,16,3,.3)
 }
-.btn.o:hover{background:var(--g1);color:#3d2108}
-.btn.k{background:#3d2108;color:var(--g1);border-color:#3d2108;box-shadow:0 10px 24px rgba(35,16,3,.35)}
+.btn.o:hover{background:var(--g1);color:#381c06}
+.btn.k{background:#381c06;color:var(--g1);border-color:#381c06;box-shadow:0 10px 24px rgba(35,16,3,.38)}
 .btn.k:hover{background:#522d0c}
 
-/* BOTÃO DESTAQUE HARMONIZAÇÃO FACIAL - Super visível e tátil no celular e desktop */
+/* BOTÃO DESTAQUE HARMONIZAÇÃO FACIAL - Encorpado, chamativo e fácil de ler no celular */
 .btn.cta-hero{
   position:relative;
   overflow:hidden;
@@ -98,20 +97,20 @@ header.hide{transform:translateY(-120%)}
   justify-content:center;
   gap:14px;
   min-height:68px;
-  padding:18px 42px;
-  font-family:'Poiret One',sans-serif;
-  font-size:clamp(18px,1.5vw,22px);
-  font-weight:400;
-  letter-spacing:.15em;
+  padding:18px 38px;
+  font-family:'Cinzel',serif;
+  font-size:clamp(14px,1.25vw,17px);
+  font-weight:700;
+  letter-spacing:.14em;
   text-transform:uppercase;
-  color:#381d06;
-  background:linear-gradient(180deg,#fffdf8 0%,#f7dfb5 55%,#e8be7d 100%);
+  color:#331a05;
+  background:linear-gradient(180deg,#ffffff 0%,#faebd0 52%,#eab972 100%);
   border:2px solid #ffffff;
   border-radius:999px;
   box-shadow:
-    0 14px 32px rgba(32,14,2,.48),
-    0 4px 0 #b88242,
-    0 0 24px rgba(255,244,222,.35),
+    0 14px 34px rgba(28,12,2,.52),
+    0 4px 0 #b57d3b,
+    0 0 26px rgba(255,248,220,.45),
     inset 0 2px 1px #ffffff;
   animation:ctaPulse 3.2s ease-in-out infinite;
   transition:transform .25s ease,box-shadow .25s ease
@@ -121,10 +120,9 @@ header.hide{transform:translateY(-120%)}
   position:absolute;
   inset:4px;
   border-radius:999px;
-  border:1px solid rgba(92,54,20,.28);
+  border:1px solid rgba(82,46,14,.32);
   pointer-events:none
 }
-/* Reflexo contínuo para chamar atenção sem precisar de hover */
 .btn.cta-hero::after{
   content:"";
   position:absolute;
@@ -132,17 +130,17 @@ header.hide{transform:translateY(-120%)}
   left:-120%;
   width:70%;
   height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);
   transform:skewX(-22deg);
-  animation:ctaShine 3.8s infinite;
+  animation:ctaShine 3.6s infinite;
   pointer-events:none
 }
 .btn.cta-hero svg{
   width:20px;
   height:20px;
-  stroke:#381d06;
+  stroke:#331a05;
   fill:none;
-  stroke-width:2.2;
+  stroke-width:2.4;
   stroke-linecap:round;
   stroke-linejoin:round;
   flex-shrink:0
@@ -150,16 +148,16 @@ header.hide{transform:translateY(-120%)}
 .btn.cta-hero:hover{
   transform:translateY(-2px);
   box-shadow:
-    0 18px 38px rgba(32,14,2,.55),
-    0 5px 0 #b88242,
-    0 0 32px rgba(255,244,222,.55),
+    0 18px 40px rgba(28,12,2,.58),
+    0 5px 0 #b57d3b,
+    0 0 34px rgba(255,248,220,.65),
     inset 0 2px 1px #ffffff
 }
 .btn.cta-hero:active{
   transform:translateY(2px);
   box-shadow:
-    0 6px 16px rgba(32,14,2,.45),
-    0 1px 0 #b88242,
+    0 6px 16px rgba(28,12,2,.45),
+    0 1px 0 #b57d3b,
     inset 0 2px 1px #ffffff
 }
 @keyframes ctaShine{
@@ -167,25 +165,54 @@ header.hide{transform:translateY(-120%)}
   100%{left:160%}
 }
 @keyframes ctaPulse{
-  0%,100%{box-shadow:0 14px 32px rgba(32,14,2,.48),0 4px 0 #b88242,0 0 18px rgba(255,244,222,.28),inset 0 2px 1px #ffffff}
-  50%{box-shadow:0 16px 36px rgba(32,14,2,.52),0 4px 0 #b88242,0 0 32px rgba(255,244,222,.55),inset 0 2px 1px #ffffff}
+  0%,100%{box-shadow:0 14px 34px rgba(28,12,2,.52),0 4px 0 #b57d3b,0 0 20px rgba(255,248,220,.35),inset 0 2px 1px #ffffff}
+  50%{box-shadow:0 16px 38px rgba(28,12,2,.56),0 4px 0 #b57d3b,0 0 34px rgba(255,248,220,.62),inset 0 2px 1px #ffffff}
 }
 @media(max-width:760px){
-  .btn.cta-hero{width:100%;padding:18px 24px;font-size:18px;letter-spacing:.12em}
+  .btn.cta-hero{width:100%;padding:18px 22px;font-size:14px;letter-spacing:.11em}
 }
 
 section{position:relative;z-index:1}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,4vw,52px) clamp(44px,8vh,92px);overflow-x:clip}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 72% 38%,rgba(255,226,170,.35),transparent 70%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 55% at 45% 68%,rgba(255,238,196,.24),transparent 70%);pointer-events:none}
 .hero small{color:var(--mut);font-size:16px;font-weight:300;max-width:40ch;display:block;margin:20px 0 30px}
-.hero h1{font-size:clamp(46px,11vw,164px);display:flex;flex-direction:column;text-transform:uppercase;letter-spacing:.06em;line-height:1.02}
-.hero h1 span.sp{display:block;white-space:nowrap;text-transform:uppercase}
-.dra{font:400 clamp(18px,2vw,26px) 'Poiret One',sans-serif;color:var(--g2);letter-spacing:.34em;text-transform:uppercase;margin-bottom:8px}
-.c{display:inline-block;color:var(--g1);text-transform:uppercase;animation:rise 1.2s cubic-bezier(.2,.9,.2,1) both}
+
+/* THAMARA CORDEIRO mais vibrante, nítida e chamativa */
+.hero h1{
+  font-size:clamp(46px,11vw,164px);
+  display:flex;
+  flex-direction:column;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  line-height:1.02
+}
+.hero h1 span.sp{
+  display:block;
+  white-space:nowrap;
+  text-transform:uppercase
+}
+.dra{
+  font:600 clamp(15px,1.5vw,20px) 'Cinzel',serif;
+  color:#fff6e0;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+  text-shadow:0 2px 14px rgba(35,15,2,.55)
+}
+.c{
+  display:inline-block;
+  color:#fffdf7;
+  text-transform:uppercase;
+  text-shadow:
+    0 2px 18px rgba(35,14,2,.55),
+    0 0 28px rgba(255,234,178,.42),
+    -0.5px -0.5px 0 rgba(255,255,255,.35);
+  animation:rise 1.2s cubic-bezier(.2,.9,.2,1) both
+}
 @keyframes rise{from{translate:0 60%;opacity:0;filter:blur(10px)}}
 .scroll{position:absolute;right:clamp(18px,4vw,52px);bottom:clamp(44px,8vh,92px);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mut);font:400 13px 'Poiret One',sans-serif;letter-spacing:.22em;text-transform:uppercase;writing-mode:vertical-rl}
 .scroll i{width:1px;height:64px;background:linear-gradient(var(--g1),transparent);animation:drip 2.2s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 #hh{position:relative;z-index:2}
 .pic{position:absolute;z-index:1;top:0;right:max(0px,2vw);height:min(100svh,132vw);aspect-ratio:1440/1902;isolation:isolate;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 68% 62% at 50% 40%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 68% 62% at 50% 40%,#000 50%,transparent 100%);will-change:transform}
@@ -209,19 +236,31 @@ section{position:relative;z-index:1}
 
 .an{height:430vh}
 .ast{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,5vw,84px);padding:0 clamp(18px,6vw,110px)}
-.atx h2{font-size:clamp(40px,6.4vw,94px);margin-bottom:clamp(22px,4vh,42px);text-transform:uppercase}
+
+/* Título HARMONIZAÇÃO FACIAL encorpado e bem legível */
+.atx h2{
+  font-family:'Cinzel',serif;
+  font-weight:600;
+  font-size:clamp(32px,5vw,74px);
+  margin-bottom:clamp(22px,4vh,42px);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  line-height:1.12;
+  color:#fffdf8;
+  text-shadow:0 3px 18px rgba(35,14,2,.45),0 0 24px rgba(255,232,175,.28)
+}
 .atx ol{list-style:none;padding:0;margin-bottom:34px;display:grid;gap:18px}
 .atx li{padding-left:22px;border-left:1px solid var(--line);opacity:.32;transition:opacity .5s,border-color .5s}
 .atx li.on{opacity:1;border-color:var(--g1)}
-.atx li b{display:block;font:400 clamp(22px,2.4vw,30px) 'Poiret One',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--g1);margin-bottom:4px}
+.atx li b{display:block;font:600 clamp(16px,1.7vw,21px) 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:4px}
 .atx li span{color:var(--mut);font-size:15px;font-weight:300}
 .stage{position:relative;height:min(82svh,124vw);aspect-ratio:1440/1902;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#6e4217,#35200b);isolation:isolate;box-shadow:0 24px 60px rgba(45,22,5,.32)}
 .stage img{mix-blend-mode:normal;filter:grayscale(1) contrast(1.06) brightness(.97)}
 .stage .tn{background:#c9975a;mix-blend-mode:soft-light;opacity:.22}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .scan{position:absolute;left:0;right:0;height:20%;z-index:3;transform:translateY(-100%);background:linear-gradient(transparent,rgba(255,244,222,.26));border-bottom:1px solid var(--g1);pointer-events:none;opacity:0}
-.hud{position:absolute;z-index:4;top:14px;left:16px;font:400 13px 'Poiret One',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g1);background:rgba(65,35,10,.62);backdrop-filter:blur(6px);padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
-@media(max-width:760px){.ast{grid-template-columns:1fr;align-content:center;gap:14px;padding-top:64px}.stage{height:46svh;justify-self:center}.atx h2{font-size:34px;margin-bottom:12px}.atx li span{display:none}.atx li.on span{display:block}.atx ol{gap:10px;margin-bottom:18px}}
+.hud{position:absolute;z-index:4;top:14px;left:16px;font:600 11px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g1);background:rgba(65,35,10,.68);backdrop-filter:blur(6px);padding:7px 15px;border-radius:99px;border:1px solid var(--line)}
+@media(max-width:760px){.ast{grid-template-columns:1fr;align-content:center;gap:14px;padding-top:64px}.stage{height:46svh;justify-self:center}.atx h2{font-size:30px;margin-bottom:12px}.atx li span{display:none}.atx li.on span{display:block}.atx ol{gap:10px;margin-bottom:18px}}
 
 .hs{height:420vh}
 .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
@@ -285,7 +324,7 @@ footer{
   background:rgba(255,244,222,.12);
   box-shadow:0 4px 16px rgba(0,0,0,.35)
 }
-.ft-info strong{display:block;font:400 18px 'Poiret One',sans-serif;text-transform:uppercase;color:var(--g1);letter-spacing:.06em}
+.ft-info strong{display:block;font:600 15px 'Cinzel',serif;text-transform:uppercase;color:var(--g1);letter-spacing:.08em}
 .ft-info span{font-size:13px;color:var(--mut);font-weight:300}
 .ft-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .ft-btn{
@@ -298,7 +337,7 @@ footer{
   background:rgba(255,244,222,.1);
   color:var(--g1);
   text-decoration:none;
-  font:400 15px 'Poiret One',sans-serif;
+  font:600 12px 'Cinzel',serif;
   letter-spacing:.12em;
   text-transform:uppercase;
   transition:all .3s ease
@@ -559,8 +598,8 @@ const PL = [
 const PT = pointDefs.map(p => {
   const t = el('text', {
     x: p.cx + 16, y: p.cy - 10,
-    fill: '#fff4de', 'font-family': 'Poiret One, sans-serif',
-    'font-size': 28, 'letter-spacing': '2', opacity: 0
+    fill: '#fff4de', 'font-family': 'Cinzel, serif',
+    'font-weight': '600', 'font-size': 22, 'letter-spacing': '2', opacity: 0
   });
   t.textContent = p.label.toUpperCase();
   return t;
@@ -720,8 +759,7 @@ addEventListener('pointermove', e => {
   });
 });
 
-/* Coloque o arquivo da foto na mesma pasta (ex: 'dra-thamara.jpg') ou cole o Base64 original aqui */
-const FOTO_DRA = 'dra-thamara.jpg';
+const FOTO_DRA = 'Foto Thamara.jpg';
 $$('img.pi').forEach(i => {
   i.src = FOTO_DRA;
 });
