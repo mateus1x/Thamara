@@ -6,7 +6,7 @@
 <title>Dra. Thamara Cordeiro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --g1:#fff4de;
@@ -37,7 +37,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(45vw 45vw at 35% 30%,rgba(245,196,118,.14),transparent 70%);animation:aura 20s ease-in-out infinite alternate}
 @keyframes aura{to{transform:translate3d(6%,5%,0)}}
 
-h1,h2,h3,.d{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:400;letter-spacing:.03em;line-height:1.05;color:var(--g1)}
+/* Tipografia Poiret One limpa e legível */
+h1,h2,h3,.d{font-family:'Poiret One',sans-serif;font-weight:400;letter-spacing:.06em;line-height:1.05;color:var(--g1)}
 p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.25)}
 .gt{color:var(--g1)!important}
 :focus-visible{outline:2px solid var(--g1);outline-offset:4px}
@@ -48,90 +49,141 @@ p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.25)}
 #cd{width:6px;height:6px;margin:-3px;background:var(--g1)}
 #cr{width:40px;height:40px;margin:-20px;border:1px solid rgba(255,244,222,.55);transition:width .3s,height .3s,margin .3s,background .3s}
 #cr.h{width:74px;height:74px;margin:-37px;background:rgba(255,244,222,.1)}
-@media(hover:hover) and (pointer:fine){#cd,#cr{display:block}}
+@media(hover:hover) and (pointer-events:fine){#cd,#cr{display:block}}
 
 header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,52px);transition:transform .5s}
 header.hide{transform:translateY(-120%)}
-.logo{font:400 18px 'Cinzel Decorative',serif;letter-spacing:.04em;text-decoration:none;color:var(--g1);border:1px solid rgba(255,244,222,.45);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;background:rgba(65,35,10,.35);backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
+.logo{font:400 22px 'Poiret One',sans-serif;letter-spacing:.08em;text-decoration:none;color:var(--g1);border:1px solid rgba(255,244,222,.45);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:rgba(65,35,10,.35);backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
 .logo:hover{background:rgba(255,244,222,.15);border-color:var(--g1)}
 
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:400 13px 'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;color:#4a2a0e;text-decoration:none;background:var(--g1);border:1px solid var(--g1);border-radius:999px;padding:15px 32px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
-.btn:hover{background:#fff;box-shadow:0 10px 28px rgba(45,22,5,.28);transform:translateY(-1px)}
-.btn.o{background:rgba(65,35,10,.28);color:var(--g1);border:1px solid rgba(255,244,222,.5);backdrop-filter:blur(8px)}
-.btn.o:hover{background:var(--g1);color:#4a2a0e;border-color:var(--g1)}
-.btn.k{background:#4a2a0e;color:var(--g1);border-color:#4a2a0e}
-.btn.k:hover{background:transparent;color:#4a2a0e}
-
-.btn.editorial{
+/* Botões padrão */
+.btn{
   position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font:400 16px 'Poiret One',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#3d2108;
+  text-decoration:none;
+  background:linear-gradient(180deg,#fffaf0 0%,#f1d4a4 100%);
+  border:1.5px solid #fff;
+  border-radius:999px;
+  padding:15px 34px;
+  box-shadow:0 8px 22px rgba(35,16,3,.32),inset 0 1px 0 #fff;
+  transition:transform .25s ease,box-shadow .25s ease
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(35,16,3,.42),inset 0 1px 0 #fff}
+.btn:active{transform:scale(.97)}
+.btn.o{
+  background:rgba(52,27,7,.62);
+  color:var(--g1);
+  border:1.5px solid var(--g1);
+  backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px rgba(35,16,3,.28)
+}
+.btn.o:hover{background:var(--g1);color:#3d2108}
+.btn.k{background:#3d2108;color:var(--g1);border-color:#3d2108;box-shadow:0 10px 24px rgba(35,16,3,.35)}
+.btn.k:hover{background:#522d0c}
+
+/* BOTÃO DESTAQUE HARMONIZAÇÃO FACIAL - Super visível e tátil no celular e desktop */
+.btn.cta-hero{
+  position:relative;
+  overflow:hidden;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:14px;
-  min-height:66px;
-  padding:18px 44px;
-  font-family:'Cinzel Decorative','Cinzel',serif;
-  font-size:clamp(14px,1.25vw,17px);
+  min-height:68px;
+  padding:18px 42px;
+  font-family:'Poiret One',sans-serif;
+  font-size:clamp(18px,1.5vw,22px);
   font-weight:400;
-  letter-spacing:.16em;
+  letter-spacing:.15em;
   text-transform:uppercase;
-  color:var(--g1);
-  background:linear-gradient(135deg,rgba(255,244,222,.14) 0%,rgba(122,72,20,.45) 100%);
-  border:1px solid rgba(255,244,222,.82);
+  color:#381d06;
+  background:linear-gradient(180deg,#fffdf8 0%,#f7dfb5 55%,#e8be7d 100%);
+  border:2px solid #ffffff;
   border-radius:999px;
-  backdrop-filter:blur(12px);
-  box-shadow:0 14px 36px rgba(40,18,4,.32),inset 0 0 22px rgba(255,244,222,.12);
-  transition:all .4s cubic-bezier(.2,.8,.2,1)
+  box-shadow:
+    0 14px 32px rgba(32,14,2,.48),
+    0 4px 0 #b88242,
+    0 0 24px rgba(255,244,222,.35),
+    inset 0 2px 1px #ffffff;
+  animation:ctaPulse 3.2s ease-in-out infinite;
+  transition:transform .25s ease,box-shadow .25s ease
 }
-.btn.editorial::before{
+.btn.cta-hero::before{
   content:"";
   position:absolute;
-  inset:5px;
+  inset:4px;
   border-radius:999px;
-  border:1px solid rgba(255,244,222,.38);
-  pointer-events:none;
-  transition:border-color .4s,inset .4s
-}
-.btn.editorial::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(105deg,transparent 35%,rgba(255,244,222,.28) 50%,transparent 65%);
-  background-size:250% 100%;
-  background-position:130% 0;
-  transition:background-position .75s ease;
+  border:1px solid rgba(92,54,20,.28);
   pointer-events:none
 }
-.btn.editorial .star{
-  font-size:13px;
-  color:var(--g2);
-  transition:transform .4s ease,color .4s ease
+/* Reflexo contínuo para chamar atenção sem precisar de hover */
+.btn.cta-hero::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-22deg);
+  animation:ctaShine 3.8s infinite;
+  pointer-events:none
 }
-.btn.editorial:hover{
-  background:linear-gradient(135deg,rgba(255,244,222,.24) 0%,rgba(148,89,28,.55) 100%);
-  border-color:#fff;
-  color:#fff;
+.btn.cta-hero svg{
+  width:20px;
+  height:20px;
+  stroke:#381d06;
+  fill:none;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0
+}
+.btn.cta-hero:hover{
   transform:translateY(-2px);
-  box-shadow:0 18px 44px rgba(40,18,4,.42),0 0 28px rgba(255,244,222,.25),inset 0 0 24px rgba(255,244,222,.2)
+  box-shadow:
+    0 18px 38px rgba(32,14,2,.55),
+    0 5px 0 #b88242,
+    0 0 32px rgba(255,244,222,.55),
+    inset 0 2px 1px #ffffff
 }
-.btn.editorial:hover::before{border-color:rgba(255,244,222,.75)}
-.btn.editorial:hover::after{background-position:-30% 0}
-.btn.editorial:hover .star{transform:rotate(90deg) scale(1.15);color:#fff}
-.btn.editorial:active{transform:translateY(0)}
+.btn.cta-hero:active{
+  transform:translateY(2px);
+  box-shadow:
+    0 6px 16px rgba(32,14,2,.45),
+    0 1px 0 #b88242,
+    inset 0 2px 1px #ffffff
+}
+@keyframes ctaShine{
+  0%,55%{left:-120%}
+  100%{left:160%}
+}
+@keyframes ctaPulse{
+  0%,100%{box-shadow:0 14px 32px rgba(32,14,2,.48),0 4px 0 #b88242,0 0 18px rgba(255,244,222,.28),inset 0 2px 1px #ffffff}
+  50%{box-shadow:0 16px 36px rgba(32,14,2,.52),0 4px 0 #b88242,0 0 32px rgba(255,244,222,.55),inset 0 2px 1px #ffffff}
+}
 @media(max-width:760px){
-  .btn.editorial{width:100%;padding:18px 28px;letter-spacing:.12em}
+  .btn.cta-hero{width:100%;padding:18px 24px;font-size:18px;letter-spacing:.12em}
 }
 
 section{position:relative;z-index:1}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,4vw,52px) clamp(44px,8vh,92px);overflow-x:clip}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 72% 38%,rgba(255,226,170,.35),transparent 70%);pointer-events:none}
-.hero small{color:var(--mut);font-size:16px;font-weight:300;max-width:40ch;display:block;margin:22px 0 30px}
-.hero h1{font-size:clamp(40px,10.2vw,152px);display:flex;flex-direction:column;text-transform:uppercase;letter-spacing:.04em;line-height:1.02}
-.hero h1 span.sp{display:block;white-space:nowrap}
-.dra{font:400 clamp(15px,1.8vw,22px) 'Cinzel',serif;color:var(--g2);letter-spacing:.32em;text-transform:uppercase;margin-bottom:10px}
-.c{display:inline-block;color:var(--g1);animation:rise 1.2s cubic-bezier(.2,.9,.2,1) both}
+.hero small{color:var(--mut);font-size:16px;font-weight:300;max-width:40ch;display:block;margin:20px 0 30px}
+.hero h1{font-size:clamp(46px,11vw,164px);display:flex;flex-direction:column;text-transform:uppercase;letter-spacing:.06em;line-height:1.02}
+.hero h1 span.sp{display:block;white-space:nowrap;text-transform:uppercase}
+.dra{font:400 clamp(18px,2vw,26px) 'Poiret One',sans-serif;color:var(--g2);letter-spacing:.34em;text-transform:uppercase;margin-bottom:8px}
+.c{display:inline-block;color:var(--g1);text-transform:uppercase;animation:rise 1.2s cubic-bezier(.2,.9,.2,1) both}
 @keyframes rise{from{translate:0 60%;opacity:0;filter:blur(10px)}}
-.scroll{position:absolute;right:clamp(18px,4vw,52px);bottom:clamp(44px,8vh,92px);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mut);font:400 11px 'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
+.scroll{position:absolute;right:clamp(18px,4vw,52px);bottom:clamp(44px,8vh,92px);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mut);font:400 13px 'Poiret One',sans-serif;letter-spacing:.22em;text-transform:uppercase;writing-mode:vertical-rl}
 .scroll i{width:1px;height:64px;background:linear-gradient(var(--g1),transparent);animation:drip 2.2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -143,50 +195,50 @@ section{position:relative;z-index:1}
 @keyframes sweep{from{background-position:130% 0}to{background-position:-30% 0}}
 .dot{position:absolute;z-index:3;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--g1);box-shadow:0 0 12px var(--g1);animation:rise 1.6s 1.6s both}
 .dot::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--g1);animation:ping 2.2s infinite}
-.dot b{position:absolute;left:16px;top:-8px;font:400 11px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:3px 11px;border-radius:99px;background:rgba(65,35,10,.55);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--g1)}
+.dot b{position:absolute;left:16px;top:-8px;font:400 13px 'Poiret One',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:3px 12px;border-radius:99px;background:rgba(65,35,10,.62);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--g1)}
 @keyframes ping{to{transform:scale(3.2);opacity:0}}
 .pg{transform-box:fill-box;transform-origin:center;animation:ping 1.9s infinite}
 
 .mq{overflow:hidden;border-block:1px solid var(--line);background:rgba(65,35,10,.22);padding:20px 0}
-.mq div{display:flex;gap:48px;white-space:nowrap;width:max-content;font:400 clamp(22px,3.6vw,44px) 'Cinzel Decorative','Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;color:var(--g1);will-change:transform}
+.mq div{display:flex;gap:48px;white-space:nowrap;width:max-content;font:400 clamp(24px,3.8vw,48px) 'Poiret One',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g1);will-change:transform}
 .mq div b{color:var(--g2);font-size:.7em;align-self:center}
 
 .about{padding:clamp(110px,22vh,250px) clamp(18px,4vw,52px)}
-.about p{font:400 clamp(26px,4.4vw,60px)/1.22 'Cinzel',serif;letter-spacing:.01em;max-width:22em;color:var(--g1)}
+.about p{font:400 clamp(28px,4.6vw,64px)/1.22 'Poiret One',sans-serif;letter-spacing:.03em;max-width:22em;color:var(--g1)}
 .w{opacity:.22;transition:opacity .15s}
 
 .an{height:430vh}
 .ast{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,5vw,84px);padding:0 clamp(18px,6vw,110px)}
-.atx h2{font-size:clamp(36px,6vw,88px);margin-bottom:clamp(22px,4vh,42px)}
+.atx h2{font-size:clamp(40px,6.4vw,94px);margin-bottom:clamp(22px,4vh,42px);text-transform:uppercase}
 .atx ol{list-style:none;padding:0;margin-bottom:34px;display:grid;gap:18px}
 .atx li{padding-left:22px;border-left:1px solid var(--line);opacity:.32;transition:opacity .5s,border-color .5s}
 .atx li.on{opacity:1;border-color:var(--g1)}
-.atx li b{display:block;font:500 clamp(19px,2.1vw,26px) 'Cinzel',serif;letter-spacing:.04em;color:var(--g1);margin-bottom:4px}
+.atx li b{display:block;font:400 clamp(22px,2.4vw,30px) 'Poiret One',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--g1);margin-bottom:4px}
 .atx li span{color:var(--mut);font-size:15px;font-weight:300}
 .stage{position:relative;height:min(82svh,124vw);aspect-ratio:1440/1902;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#6e4217,#35200b);isolation:isolate;box-shadow:0 24px 60px rgba(45,22,5,.32)}
 .stage img{mix-blend-mode:normal;filter:grayscale(1) contrast(1.06) brightness(.97)}
 .stage .tn{background:#c9975a;mix-blend-mode:soft-light;opacity:.22}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .scan{position:absolute;left:0;right:0;height:20%;z-index:3;transform:translateY(-100%);background:linear-gradient(transparent,rgba(255,244,222,.26));border-bottom:1px solid var(--g1);pointer-events:none;opacity:0}
-.hud{position:absolute;z-index:4;top:14px;left:16px;font:400 11px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g1);background:rgba(65,35,10,.55);backdrop-filter:blur(6px);padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
-@media(max-width:760px){.ast{grid-template-columns:1fr;align-content:center;gap:14px;padding-top:64px}.stage{height:46svh;justify-self:center}.atx h2{font-size:32px;margin-bottom:12px}.atx li span{display:none}.atx li.on span{display:block}.atx ol{gap:10px;margin-bottom:18px}}
+.hud{position:absolute;z-index:4;top:14px;left:16px;font:400 13px 'Poiret One',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g1);background:rgba(65,35,10,.62);backdrop-filter:blur(6px);padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+@media(max-width:760px){.ast{grid-template-columns:1fr;align-content:center;gap:14px;padding-top:64px}.stage{height:46svh;justify-self:center}.atx h2{font-size:34px;margin-bottom:12px}.atx li span{display:none}.atx li.on span{display:block}.atx ol{gap:10px;margin-bottom:18px}}
 
 .hs{height:420vh}
 .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 .trk{display:flex;gap:5vw;padding:0 8vw;will-change:transform}
 .pn{flex:0 0 min(84vw,900px);height:min(70svh,580px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,3vw,48px);align-items:center;border:1px solid var(--line);border-radius:32px;padding:clamp(24px,3.5vw,52px);background:rgba(255,244,222,.08);backdrop-filter:blur(14px);position:relative;overflow:hidden}
 .pn.t{background:none;border:0;backdrop-filter:none;display:block;align-self:center}
-.pn.t h2{font-size:clamp(40px,7vw,104px)}
-.pn h3{font-size:clamp(26px,3.6vw,46px);margin-bottom:16px;line-height:1.08}
+.pn.t h2{font-size:clamp(44px,7.5vw,110px);text-transform:uppercase}
+.pn h3{font-size:clamp(28px,3.8vw,48px);margin-bottom:16px;line-height:1.08;text-transform:uppercase}
 .pn p{color:var(--mut);margin-bottom:28px;max-width:36ch;font-size:16px;font-weight:300}
-.ghost{position:absolute;right:2%;bottom:-4%;font:400 clamp(70px,14vw,190px) 'Cinzel Decorative',serif;-webkit-text-stroke:1px rgba(255,244,222,.12);color:transparent;pointer-events:none;line-height:1}
+.ghost{position:absolute;right:2%;bottom:-4%;font:400 clamp(76px,15vw,200px) 'Poiret One',sans-serif;text-transform:uppercase;-webkit-text-stroke:1px rgba(255,244,222,.14);color:transparent;pointer-events:none;line-height:1}
 .art{position:relative;aspect-ratio:1;width:100%;max-width:300px;margin:auto}
 .art i{position:absolute;inset:calc(var(--n)*9%);border:1px solid rgba(255,244,222,.45);transform:rotate(calc(var(--r,0)*var(--d)*1deg))}
 .art.a i{border-radius:50%}.art.b i{border-radius:14%}.art.c i{border-radius:50% 8% 50% 8%}
 @media(max-width:760px){.hs{height:auto;padding:90px 18px 40px}.stk{position:static;height:auto;overflow:visible;display:block}.trk{flex-direction:column;gap:18px;padding:0;transform:none!important}.pn{flex:none;width:100%;height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:16px;padding:28px 22px}.pn.t{padding:0 0 8px}.pn.t h2{font-size:clamp(42px,13vw,72px)}.art{max-width:110px;margin:0}.pn h3{font-size:clamp(26px,7.5vw,36px)}.ghost{font-size:clamp(60px,20vw,100px)}}
 
 .jr{padding:clamp(90px,18vh,220px) clamp(18px,4vw,52px)}
-.jr h2{font-size:clamp(38px,7vw,104px);margin-bottom:clamp(44px,8vh,92px)}
+.jr h2{font-size:clamp(42px,7.5vw,110px);margin-bottom:clamp(44px,8vh,92px);text-transform:uppercase}
 .tl{position:relative;margin-left:clamp(10px,5vw,70px);padding-left:clamp(26px,5vw,70px);max-width:900px}
 .tl::before,.tl b{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
 .tl b{background:var(--g1);box-shadow:0 0 12px rgba(255,244,222,.5);transform-origin:top;transform:scaleY(var(--p,0))}
@@ -194,15 +246,15 @@ section{position:relative;z-index:1}
 .ev.on{opacity:1;transform:none}
 .ev::before{content:"";position:absolute;left:calc(-1*clamp(26px,5vw,70px) - 5px);top:12px;width:11px;height:11px;border-radius:50%;background:#7d4a15;border:1px solid var(--g1);transition:.5s}
 .ev.on::before{background:var(--g1);box-shadow:0 0 0 7px rgba(255,244,222,.14)}
-.ev .d{font-size:clamp(32px,5.2vw,72px);display:block;margin-bottom:10px}
+.ev .d{font-size:clamp(34px,5.6vw,78px);display:block;margin-bottom:10px;text-transform:uppercase}
 .ev p{color:var(--mut);max-width:44ch;font-weight:300;font-size:17px}
 
 .ct{height:240vh}
 .cs{position:sticky;top:0;height:100svh;overflow:hidden}
 .under,.gold{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;padding:24px}
-.under h2{font-size:clamp(46px,10.5vw,164px);color:rgba(255,244,222,.2)}
+.under h2{font-size:clamp(46px,10.5vw,164px);color:rgba(255,244,222,.2);text-transform:uppercase}
 .gold{background:linear-gradient(135deg,#fff4de,#f3dcb4 60%,#e0b878);color:#4a2a0e;clip-path:circle(0px at 50% 50%)}
-.gold h2{font-size:clamp(42px,9vw,140px);color:#4a2a0e}
+.gold h2{font-size:clamp(42px,9vw,140px);color:#4a2a0e;text-transform:uppercase}
 .gold p{max-width:38ch;font-weight:400;color:#5c3614}
 .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
@@ -233,7 +285,7 @@ footer{
   background:rgba(255,244,222,.12);
   box-shadow:0 4px 16px rgba(0,0,0,.35)
 }
-.ft-info strong{display:block;font:400 16px 'Cinzel Decorative','Cinzel',serif;color:var(--g1);letter-spacing:.04em}
+.ft-info strong{display:block;font:400 18px 'Poiret One',sans-serif;text-transform:uppercase;color:var(--g1);letter-spacing:.06em}
 .ft-info span{font-size:13px;color:var(--mut);font-weight:300}
 .ft-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .ft-btn{
@@ -242,12 +294,12 @@ footer{
   gap:10px;
   padding:9px 18px 9px 10px;
   border-radius:999px;
-  border:1px solid rgba(255,244,222,.42);
-  background:rgba(255,244,222,.08);
+  border:1.5px solid rgba(255,244,222,.5);
+  background:rgba(255,244,222,.1);
   color:var(--g1);
   text-decoration:none;
-  font:400 13px 'Cinzel',serif;
-  letter-spacing:.1em;
+  font:400 15px 'Poiret One',sans-serif;
+  letter-spacing:.12em;
   text-transform:uppercase;
   transition:all .3s ease
 }
@@ -277,7 +329,7 @@ footer{
   box-shadow:0 8px 20px rgba(0,0,0,.28)
 }
 @media(max-width:760px){
-  .hero h1{font-size:clamp(38px,11.2vw,70px)}
+  .hero h1{font-size:clamp(42px,11.8vw,74px)}
   footer{flex-direction:column;align-items:flex-start}
   .ft-actions{width:100%}
   .ft-btn{flex:1;justify-content:center}
@@ -303,14 +355,13 @@ footer{
     <span class="dot" style="left:53%;top:47.5%"><b>Lábios</b></span>
   </div>
   <div id="hh">
-    <div class="dra">Dra.</div>
-    <h1><span class="sp">Thamara</span><span class="sp">Cordeiro</span></h1>
+    <div class="dra">DRA.</div>
+    <h1><span class="sp">THAMARA</span><span class="sp">CORDEIRO</span></h1>
     <small>Dentista pós-graduada e empresária. Saúde, estética e conhecimento para potencializar vidas.</small>
     <div class="row" style="justify-content:flex-start">
-      <a class="btn editorial mg" href="https://api.whatsapp.com/send/?phone=553898561797&text=Ol%C3%A1%2C%20Dra.%20Thamara!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20harmoniza%C3%A7%C3%A3o%20facial." target="_blank" rel="noopener">
-        <span class="star" aria-hidden="true">✦</span>
-        <span>Harmonização Facial</span>
-        <span class="star" aria-hidden="true">✦</span>
+      <a class="btn cta-hero mg" href="https://api.whatsapp.com/send/?phone=553898561797&text=Ol%C3%A1%2C%20Dra.%20Thamara!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20harmoniza%C3%A7%C3%A3o%20facial." target="_blank" rel="noopener">
+        <span>HARMONIZAÇÃO FACIAL</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
     </div>
   </div>
@@ -326,7 +377,7 @@ footer{
 <section class="an" id="an">
   <div class="ast">
     <div class="atx">
-      <h2 class="gt">Harmonização<br>facial</h2>
+      <h2 class="gt">HARMONIZAÇÃO<br>FACIAL</h2>
       <ol id="ph">
         <li class="on"><b>Mapeamento</b><span>Leitura da anatomia e das expressões do seu rosto.</span></li>
         <li><b>Proporções</b><span>Equilíbrio entre terços, simetria e harmonia.</span></li>
@@ -339,7 +390,7 @@ footer{
       <i class="tn"></i>
       <svg id="sv" viewBox="0 0 1440 1902" aria-hidden="true"></svg>
       <i class="scan" id="scan"></i>
-      <span class="hud" id="hud">Mapeamento 0%</span>
+      <span class="hud" id="hud">MAPEAMENTO 0%</span>
     </div>
   </div>
 </section>
@@ -347,52 +398,52 @@ footer{
 <section class="hs" id="hs">
   <div class="stk">
     <div class="trk" id="trk">
-      <div class="pn t"><h2 class="gt">O que<br>ofereço</h2></div>
+      <div class="pn t"><h2 class="gt">O QUE<br>OFEREÇO</h2></div>
       <div class="pn">
         <div class="art a"><i style="--n:0;--d:1"></i><i style="--n:1;--d:-1.4"></i><i style="--n:2;--d:2"></i><i style="--n:3;--d:-2.6"></i></div>
         <div>
-          <h3>Harmonização facial</h3>
+          <h3>HARMONIZAÇÃO FACIAL</h3>
           <p>Técnicas avançadas para promover autoestima e confiança, com tratamentos personalizados que realçam a beleza natural.</p>
           <a class="btn mg" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener">Agende sua avaliação</a>
         </div>
-        <span class="ghost">Face</span>
+        <span class="ghost">FACE</span>
       </div>
       <div class="pn">
         <div class="art b"><i style="--n:0;--d:-1"></i><i style="--n:1;--d:1.6"></i><i style="--n:2;--d:-2.2"></i><i style="--n:3;--d:3"></i></div>
         <div>
-          <h3>Cursos para diversas áreas</h3>
+          <h3>CURSOS PARA DIVERSAS ÁREAS</h3>
           <p>Programas práticos e atualizados para impulsionar a sua carreira.</p>
           <a class="btn mg" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener">Quero aprender</a>
         </div>
-        <span class="ghost">Edu</span>
+        <span class="ghost">EDU</span>
       </div>
       <div class="pn">
         <div class="art c"><i style="--n:0;--d:1.2"></i><i style="--n:1;--d:-1"></i><i style="--n:2;--d:1.8"></i><i style="--n:3;--d:-2.8"></i></div>
         <div>
-          <h3>Consultoria em marketing digital</h3>
+          <h3>CONSULTORIA EM MARKETING DIGITAL</h3>
           <p>Estratégias eficazes e comprovadas, com psicologia de vendas, para alavancar o seu negócio.</p>
           <a class="btn mg" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener">Falar sobre meu negócio</a>
         </div>
-        <span class="ghost">Grow</span>
+        <span class="ghost">GROW</span>
       </div>
     </div>
   </div>
 </section>
 
 <section class="jr">
-  <h2 class="gt">Minha<br>jornada</h2>
+  <h2 class="gt">MINHA<br>JORNADA</h2>
   <div class="tl" id="tl"><b></b>
-    <div class="ev"><span class="d"><span id="cnt" data-n="10">0</span>+ anos</span><p>De experiência em Odontologia, com foco em excelência e inovação.</p></div>
-    <div class="ev"><span class="d">Especialista</span><p>Em Harmonização Facial e Endodontia, com tratamentos personalizados para realçar a beleza natural.</p></div>
-    <div class="ev"><span class="d">Expert</span><p>Em Marketing Digital e Psicologia de Vendas, capacitando profissionais a se destacarem em um mercado competitivo.</p></div>
+    <div class="ev"><span class="d"><span id="cnt" data-n="10">0</span>+ ANOS</span><p>De experiência em Odontologia, com foco em excelência e inovação.</p></div>
+    <div class="ev"><span class="d">ESPECIALISTA</span><p>Em Harmonização Facial e Endodontia, com tratamentos personalizados para realçar a beleza natural.</p></div>
+    <div class="ev"><span class="d">EXPERT</span><p>Em Marketing Digital e Psicologia de Vendas, capacitando profissionais a se destacarem em um mercado competitivo.</p></div>
   </div>
 </section>
 
 <section class="ct" id="ct">
   <div class="cs">
-    <div class="under"><h2>Vamos<br>conversar</h2></div>
+    <div class="under"><h2>VAMOS<br>CONVERSAR</h2></div>
     <div class="gold" id="gold">
-      <h2>Estou<br>pronta.</h2>
+      <h2>ESTOU<br>PRONTA.</h2>
       <p>Escolha o seu caminho e fale direto com a Dra. Thamara pelo WhatsApp.</p>
       <div class="row">
         <a class="btn k mg" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener">Agende sua avaliação</a>
@@ -405,7 +456,7 @@ footer{
   <div class="ft-brand">
     <img class="pi ft-avatar" alt="Dra. Thamara Cordeiro">
     <div class="ft-info">
-      <strong>Dra. Thamara Cordeiro</strong>
+      <strong>DRA. THAMARA CORDEIRO</strong>
       <span>Harmonização Facial • Odontologia • Mentoria</span>
     </div>
   </div>
@@ -430,12 +481,12 @@ const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 $$('.sp').forEach(e => {
-  e.innerHTML = [...e.textContent].map((c, i) =>
+  e.innerHTML = [...e.textContent.toUpperCase()].map((c, i) =>
     `<span class="c" data-k="${(Math.random()*1.3-.4).toFixed(2)}" style="animation-delay:${.1+i*.06}s">${c}</span>`
   ).join('');
 });
 
-const mqt = ['Harmonização facial', 'Endodontia', 'Marketing digital', 'Psicologia de vendas'];
+const mqt = ['HARMONIZAÇÃO FACIAL', 'ENDODONTIA', 'MARKETING DIGITAL', 'PSICOLOGIA DE VENDAS'];
 $('#mq').innerHTML = [0, 1, 2].map(() => mqt.map(t => `<span>${t}</span><b>✦</b>`).join('')).join('');
 
 const ab = $('#ab');
@@ -508,8 +559,8 @@ const PL = [
 const PT = pointDefs.map(p => {
   const t = el('text', {
     x: p.cx + 16, y: p.cy - 10,
-    fill: '#fff4de', 'font-family': 'Cinzel, serif',
-    'font-size': 26, 'letter-spacing': '2', opacity: 0
+    fill: '#fff4de', 'font-family': 'Poiret One, sans-serif',
+    'font-size': 28, 'letter-spacing': '2', opacity: 0
   });
   t.textContent = p.label.toUpperCase();
   return t;
@@ -525,7 +576,7 @@ const MK = pointDefs.map(p => {
 });
 
 const phs = $$('#ph li');
-const PN = ['Mapeamento', 'Proporções', 'Planejamento'];
+const PN = ['MAPEAMENTO', 'PROPORÇÕES', 'PLANEJAMENTO'];
 const hud = $('#hud');
 const scan = $('#scan');
 const pic = $('#pic');
@@ -669,8 +720,8 @@ addEventListener('pointermove', e => {
   });
 });
 
-/* Substitua a URL abaixo pela foto final da Dra. Thamara Cordeiro hospedada no seu servidor/projeto */
-const FOTO_DRA = 'Foto Thamara.jpg';
+/* Coloque o arquivo da foto na mesma pasta (ex: 'dra-thamara.jpg') ou cole o Base64 original aqui */
+const FOTO_DRA = 'dra-thamara.jpg';
 $$('img.pi').forEach(i => {
   i.src = FOTO_DRA;
 });
