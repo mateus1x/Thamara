@@ -45,38 +45,9 @@ header.hide{transform:translateY(-120%)}
 .btn.cta-hero:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(28,12,2,.58),0 5px 0 #b57d3b,0 0 34px rgba(255,248,220,.65),inset 0 2px 1px #fff}
 .btn.cta-hero:active{transform:translateY(2px);box-shadow:0 6px 16px rgba(28,12,2,.45),0 1px 0 #b57d3b,inset 0 2px 1px #fff}
 @keyframes ctaShine{0%,55%{left:-120%}100%{left:160%}}
-@keyframes ctaPulse{
-  0%,100%{
-    box-shadow:0 14px 34px rgba(28,12,2,.52),0 4px 0 #b57d3b,0 0 20px rgba(255,248,220,.35),inset 0 2px 1px #fff;
-  }
-  50%{
-    box-shadow:0 16px 38px rgba(28,12,2,.56),0 4px 0 #b57d3b,0 0 34px rgba(255,248,220,.62),inset 0 2px 1px #fff;
-  }
-}
-
-@media(max-width:760px){
-
-  /* Foto começa abaixo do botão Agendar avaliação */
-  .pic{
-    top:110px;
-    right:0;
-    height:min(76svh,115vw);
-    z-index:1;
-  }
-
-  .hero h1{
-    font-size:clamp(42px,11.8vw,74px);
-  }
-
-  footer{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  section{
-    position:relative;
-    z-index:1;
-  }
+@keyframes ctaPulse{0%,100%{box-shadow:0 14px 34px rgba(28,12,2,.52),0 4px 0 #b57d3b,0 0 20px rgba(255,248,220,.35),inset 0 2px 1px #fff}50%{box-shadow:0 16px 38px rgba(28,12,2,.56),0 4px 0 #b57d3b,0 0 34px rgba(255,248,220,.62),inset 0 2px 1px #fff}}
+@media(max-width:760px){.btn.cta-hero{width:100%;padding:18px 22px;font-size:14px;letter-spacing:.11em}}
+section{position:relative;z-index:1}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,4vw,52px) clamp(44px,8vh,92px);overflow-x:clip}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 55% at 45% 68%,rgba(255,238,196,.24),transparent 70%);pointer-events:none}
 .hero small{color:var(--mut);font-size:16px;font-weight:300;max-width:40ch;display:block;margin:20px 0 30px}
@@ -89,7 +60,6 @@ header.hide{transform:translateY(-120%)}
 .scroll i{width:1px;height:64px;background:linear-gradient(var(--g1),transparent);animation:drip 2.2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 #hh{position:relative;z-index:2}
-/* Foto sem fundo (PNG/WebP com transparência): funde direto com o gradiente do site */
 .pic{position:absolute;z-index:1;top:0;right:max(0px,2vw);height:min(100svh,132vw);aspect-ratio:1932/2576;will-change:transform;filter:drop-shadow(0 0 40px rgba(255,214,150,.18))}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dot{position:absolute;z-index:3;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--g1);box-shadow:0 0 12px var(--g1);animation:rise 1.6s 1.6s both}
@@ -111,7 +81,6 @@ header.hide{transform:translateY(-120%)}
 .atx li.on{opacity:1;border-color:var(--g1)}
 .atx li b{display:block;font:600 clamp(16px,1.7vw,21px) 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:4px}
 .atx li span{color:var(--mut);font-size:15px;font-weight:300}
-/* Palco sem moldura: foto transparente recortada no rosto, SVG com o mesmo viewBox = alinhamento exato */
 .stage{position:relative;height:min(82svh,124vw);aspect-ratio:1440/1500;overflow:hidden}
 .stage img{position:absolute;left:0;top:-13.333%;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
@@ -161,6 +130,18 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:24px;align-it
 .ft-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .ft-btn:hover{background:var(--g1);color:#4a2a0e;border-color:var(--g1);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.28)}
 @media(max-width:760px){.hero h1{font-size:clamp(42px,11.8vw,74px)}footer{flex-direction:column;align-items:flex-start}.ft-actions{width:100%}.ft-btn{flex:1;justify-content:center}}
+
+/* AJUSTE PARA CELULAR: foto mais abaixo e botão do cabeçalho acima */
+@media(max-width:760px){
+  .pic{
+    top:110px;
+    right:0;
+    height:min(76svh,115vw);
+    z-index:1;
+  }
+  header{z-index:50;}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -315,7 +296,6 @@ const ab = $('#ab');
 ab.innerHTML = ab.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 const W_ = $$('.w');
 
-/* ---- Mapeamento facial: coordenadas na escala da foto original (1440x1902), centradas no rosto ---- */
 const sv = $('#sv');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs = {}, parent = sv) {
@@ -375,7 +355,6 @@ const hud = $('#hud');
 const scan = $('#scan');
 const pic = $('#pic');
 
-/* ---- Nuvem de pontos dourada em canvas ---- */
 const cv = $('#gl'), g = cv.getContext('2d'), N = 702, PHI = 2.39996;
 let W, H, DP = Math.min(devicePixelRatio || 1, 2);
 const S = [[], [], [], []], cur = new Float32Array(N * 3);
