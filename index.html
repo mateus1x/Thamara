@@ -104,22 +104,22 @@ section{position:relative;z-index:1;width:100%}
 .ast{position:sticky;top:0;height:100svh;width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,5vw,84px);padding:0 clamp(18px,6vw,110px)}
 .atx h2{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(32px,5vw,74px);margin-bottom:clamp(22px,4vh,42px);text-transform:uppercase;letter-spacing:.08em;line-height:1.12;color:#fffdf8;text-shadow:0 3px 18px rgba(35,14,2,.45),0 0 24px rgba(255,232,175,.28)}
 .atx ol{list-style:none;padding:0;margin-bottom:34px;display:grid;gap:18px}
-.atx li{padding-left:22px;border-left:1.5px solid var(--line);opacity:.34;transition:opacity .5s cubic-bezier(.22,1,.36,1),border-color .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-.atx li.on{opacity:1;border-color:var(--g1);transform:translateX(4px)}
+.atx li{padding-left:22px;border-left:1.5px solid var(--line);opacity:.35;transition:opacity .35s ease,border-color .35s ease}
+.atx li.on{opacity:1;border-color:var(--g1)}
 .atx li b{display:block;font:600 clamp(16px,1.7vw,21px) 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:4px}
 .atx li span{color:var(--mut);font-size:15px;font-weight:300}
 .stage{position:relative;height:min(82svh,124vw);max-width:100%;aspect-ratio:1440/1500;overflow:hidden;border-radius:18px}
 .stage img{position:absolute;left:0;top:-13.333%;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 84%,transparent 100%)}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 0 8px rgba(255,232,175,.28))}
-.scan{position:absolute;left:0;right:0;top:0;height:18%;z-index:3;transform:translate3d(0,-100%,0);background:linear-gradient(180deg,transparent 0%,rgba(245,213,156,.06) 45%,rgba(255,248,234,.32) 100%);border-bottom:1.5px solid rgba(255,248,234,.92);box-shadow:0 4px 18px rgba(255,236,188,.45);pointer-events:none;opacity:0;will-change:transform,opacity}
+.scan{position:absolute;left:0;right:0;top:0;height:18%;z-index:3;transform:translate3d(0,-100%,0);background:linear-gradient(180deg,transparent 0%,rgba(245,213,156,.06) 45%,rgba(255,248,234,.34) 100%);border-bottom:1.5px solid rgba(255,248,234,.95);box-shadow:0 4px 18px rgba(255,236,188,.48);pointer-events:none;opacity:0;will-change:transform,opacity}
 .hud{position:absolute;z-index:4;top:14px;left:16px;font:600 11px 'Cinzel',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--g1);background:rgba(52,27,7,.78);padding:7px 15px;border-radius:99px;border:1px solid rgba(255,244,222,.42);box-shadow:0 4px 14px rgba(25,11,2,.32)}
 @media(max-width:760px){
-  .ast{grid-template-columns:1fr;align-content:center;gap:14px;padding-top:64px}
-  .stage{height:46svh;max-width:100%;aspect-ratio:1440/1500;justify-self:center;margin-inline:auto}
-  .atx h2{font-size:30px;margin-bottom:12px}
-  .atx li span{display:none}
-  .atx li.on span{display:block}
-  .atx ol{gap:10px;margin-bottom:18px}
+  .ast{grid-template-columns:1fr;align-content:center;gap:24px;padding:74px 18px 24px}
+  .stage{height:43svh;max-width:100%;aspect-ratio:1440/1500;justify-self:center;margin-inline:auto}
+  .atx h2{font-size:30px;margin-bottom:14px}
+  .atx li span{font-size:13.5px;line-height:1.45}
+  .atx ol{gap:12px;margin-bottom:24px}
+  .atx .btn{margin-top:4px;width:100%}
 }
 
 .hs{height:420vh}
@@ -653,11 +653,12 @@ function tick(t) {
   const cp = cl(-cr.top / Math.max(1, cr.height - innerHeight) * 1.6);
   gold.style.clipPath = `circle(${ease(cp) * Math.hypot(vw, innerHeight) * .56}px at 50% 50%)`;
 
-  /* Mapeamento facial fluido e contínuo com linha indo até o fim da foto */
+  /* Mapeamento facial contínuo com linha até o fim da foto e transição suave entre etapas */
   const anTop = AN_SECTION.offsetTop;
   const anRange = Math.max(1, AN_SECTION.offsetHeight - innerHeight);
   const anTarget = cl((ty - anTop) / anRange);
-  anSmooth += (anTarget - anSmooth) * (RM ? 1 : .14);
+  const lerpRate = isMob ? .22 : .14;
+  anSmooth += (anTarget - anSmooth) * (RM ? 1 : lerpRate);
   const ap_ = Math.abs(anTarget - anSmooth) < .0002 ? anTarget : anSmooth;
   const sg = (a, b) => sm(cl((ap_ - a) / (b - a)));
 
@@ -690,10 +691,11 @@ function tick(t) {
     m.style.opacity = sg(start, start + .16).toFixed(3);
   });
 
-  /* Linha de varredura percorre 100% da foto (do topo até a base final) */
-  const stageH = stage.offsetHeight || 400;
-  const scanH = scan.offsetHeight || (stageH * .18);
-  const scanProg = sg(0, 1);
+  /* Linha de varredura percorre do topo até o final exato da foto */
+  const stageH = stage.clientHeight || 400;
+  const scanH = Math.max(24, stageH * .16);
+  scan.style.height = `${scanH.toFixed(1)}px`;
+  const scanProg = cl(ap_ / .96);
   const scanPx = -scanH + scanProg * (stageH + scanH);
   const scanAlpha = ap_ > .002 && ap_ < .995
     ? Math.min(1, ap_ * 18, (1 - ap_) * 18)
