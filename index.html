@@ -2,16 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dra. Thamara Cordeiro</title>
 <meta name="claude:search" content="Site pessoal da Dra. Thamara Cordeiro, dentista pós-graduada e empresária. Página de apresentação com retrato, mapeamento facial animado ao rolar, serviços de harmonização facial, cursos e consultoria, e botões para WhatsApp. Visual em tons dourados e marrom, estilo landing page de clínica estética.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Poiret+One&display=swap" rel="stylesheet">
+
 <style>
 :root{--g1:#fff8ea;--g2:#f5d59c;--g3:#c9975a;--tx:#fffaf0;--mut:#f5e4c6;--line:rgba(255,244,222,.34);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);background:#6a3c11;scroll-behavior:smooth}
+html{scroll-padding-top:84px;background:#6a3c11;scroll-behavior:smooth;scrollbar-gutter:stable}
 *{box-sizing:border-box;margin:0}
+html,body{touch-action:pan-x pan-y;overscroll-behavior-x:none}
 body{background:radial-gradient(65vw 55vw at 78% 8%,rgba(235,172,88,.62),transparent 72%) no-repeat,radial-gradient(55vw 50vw at 15% 45%,rgba(214,150,72,.38),transparent 72%) no-repeat,radial-gradient(60vw 55vw at 85% 85%,rgba(222,158,78,.42),transparent 72%) no-repeat,linear-gradient(180deg,#9c5e1e 0%,#7d4a15 50%,#65380e 100%);color:var(--tx);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#9c5e1e;z-index:60}
 #aura{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(45vw 45vw at 35% 30%,rgba(245,196,118,.16),transparent 70%);animation:aura 20s ease-in-out infinite alternate}
@@ -27,11 +29,15 @@ p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.28)}
 #cr{width:40px;height:40px;margin:-20px;border:1px solid rgba(255,244,222,.55);transition:width .3s,height .3s,margin .3s,background .3s}
 #cr.h{width:74px;height:74px;margin:-37px;background:rgba(255,244,222,.1)}
 @media(hover:hover) and (pointer:fine){#cd,#cr{display:block}}
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,52px);transition:transform .5s}
-header.hide{transform:translateY(-120%)}
+
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,52px);transform:translateZ(0);transition:background .3s ease;pointer-events:none}
+header>*{pointer-events:auto}
+header .btn{flex-shrink:0;white-space:nowrap;will-change:auto;transform:none!important}
+header.scrolled{background:linear-gradient(180deg,rgba(55,29,8,.34),transparent);backdrop-filter:blur(2px)}
 .logo{font:400 22px 'Poiret One',sans-serif;letter-spacing:.08em;text-decoration:none;color:var(--g1);border:1px solid rgba(255,244,222,.5);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:rgba(65,35,10,.42);backdrop-filter:blur(10px);transition:border-color .3s,background .3s}
 .logo:hover{background:rgba(255,244,222,.18);border-color:var(--g1)}
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 13px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:#381c06;text-decoration:none;background:linear-gradient(180deg,#fffdf8 0%,#f1d4a4 100%);border:1.5px solid #fff;border-radius:999px;padding:15px 32px;box-shadow:0 8px 22px rgba(35,16,3,.34),inset 0 1px 0 #fff;transition:transform .25s ease,box-shadow .25s ease}
+
+.btn{position:relative;overflow:hidden;transform:translateZ(0);backface-visibility:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 13px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:#381c06;text-decoration:none;background:linear-gradient(180deg,#fffdf8 0%,#f1d4a4 100%);border:1.5px solid #fff;border-radius:999px;padding:15px 32px;box-shadow:0 8px 22px rgba(35,16,3,.34),inset 0 1px 0 #fff;transition:transform .25s ease,box-shadow .25s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(35,16,3,.44),inset 0 1px 0 #fff}
 .btn:active{transform:scale(.97)}
 .btn.o{background:rgba(52,27,7,.68);color:var(--g1);border:1.5px solid var(--g1);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(35,16,3,.3)}
@@ -47,57 +53,12 @@ header.hide{transform:translateY(-120%)}
 @keyframes ctaShine{0%,55%{left:-120%}100%{left:160%}}
 @keyframes ctaPulse{0%,100%{box-shadow:0 14px 34px rgba(28,12,2,.52),0 4px 0 #b57d3b,0 0 20px rgba(255,248,220,.35),inset 0 2px 1px #fff}50%{box-shadow:0 16px 38px rgba(28,12,2,.56),0 4px 0 #b57d3b,0 0 34px rgba(255,248,220,.62),inset 0 2px 1px #fff}}
 @media(max-width:760px){.btn.cta-hero{width:100%;padding:18px 22px;font-size:14px;letter-spacing:.11em}}
+
 section{position:relative;z-index:1}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,4vw,52px) clamp(44px,8vh,92px);overflow-x:clip}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 55% at 45% 68%,rgba(255,238,196,.24),transparent 70%);pointer-events:none}
 .hero small{color:var(--mut);font-size:16px;font-weight:300;max-width:40ch;display:block;margin:20px 0 30px}
 .hero h1{font-size:clamp(46px,11vw,164px);display:flex;flex-direction:column;text-transform:uppercase;letter-spacing:.06em;line-height:1.02}
-  /* Mais contraste no nome e na descrição */
-.hero h1 span.sp{
-  position:relative;
-  isolation:isolate;
-  color:#fffdf7;
-  text-shadow:
-    0 3px 10px rgba(35,14,2,.75),
-    0 0 22px rgba(35,14,2,.45);
-}
-
-.hero h1 span.sp::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:-5px -12px;
-  border-radius:8px;
-  background:linear-gradient(
-    90deg,
-    rgba(54,29,10,.30),
-    rgba(54,29,10,.12) 75%,
-    transparent
-  );
-  filter:blur(9px);
-}
-
-.hero small{
-  position:relative;
-  isolation:isolate;
-  color:#fffaf0;
-  text-shadow:0 2px 5px rgba(35,14,2,.85);
-}
-
-.hero small::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:-7px -12px;
-  border-radius:8px;
-  background:linear-gradient(
-    90deg,
-    rgba(54,29,10,.28),
-    rgba(54,29,10,.10) 80%,
-    transparent
-  );
-  filter:blur(9px);
-}
 .hero h1 span.sp{display:block;white-space:nowrap;text-transform:uppercase}
 .dra{font:600 clamp(15px,1.5vw,20px) 'Cinzel',serif;color:#fff6e0;letter-spacing:.34em;text-transform:uppercase;margin-bottom:8px;text-shadow:0 2px 14px rgba(35,15,2,.55)}
 .c{display:inline-block;color:#fffdf7;text-transform:uppercase;text-shadow:0 2px 18px rgba(35,14,2,.55),0 0 28px rgba(255,234,178,.42),-0.5px -0.5px 0 rgba(255,255,255,.35);animation:rise 1.2s cubic-bezier(.2,.9,.2,1) both}
@@ -119,6 +80,7 @@ section{position:relative;z-index:1}
 .about{padding:clamp(110px,22vh,250px) clamp(18px,4vw,52px)}
 .about p{font:400 clamp(28px,4.6vw,64px)/1.22 'Poiret One',sans-serif;letter-spacing:.03em;max-width:22em;color:var(--g1)}
 .w{opacity:.22;transition:opacity .15s}
+
 .an{height:190vh}
 .ast{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,5vw,84px);padding:0 clamp(18px,6vw,110px)}
 .atx h2{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(32px,5vw,74px);margin-bottom:clamp(22px,4vh,42px);text-transform:uppercase;letter-spacing:.08em;line-height:1.12;color:#fffdf8;text-shadow:0 3px 18px rgba(35,14,2,.45),0 0 24px rgba(255,232,175,.28)}
@@ -133,6 +95,7 @@ section{position:relative;z-index:1}
 .scan{position:absolute;left:0;right:0;height:20%;z-index:3;transform:translateY(-100%);background:linear-gradient(transparent,rgba(255,244,222,.26));border-bottom:1px solid var(--g1);pointer-events:none;opacity:0}
 .hud{position:absolute;z-index:4;top:14px;left:16px;font:600 11px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g1);background:rgba(65,35,10,.68);backdrop-filter:blur(6px);padding:7px 15px;border-radius:99px;border:1px solid var(--line)}
 @media(max-width:760px){.ast{grid-template-columns:1fr;align-content:center;gap:14px;padding-top:64px}.stage{height:46svh;justify-self:center}.atx h2{font-size:30px;margin-bottom:12px}.atx li span{display:none}.atx li.on span{display:block}.atx ol{gap:10px;margin-bottom:18px}}
+
 .hs{height:420vh}
 .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 .trk{display:flex;gap:5vw;padding:0 8vw;will-change:transform}
@@ -146,6 +109,7 @@ section{position:relative;z-index:1}
 .art i{position:absolute;inset:calc(var(--n)*9%);border:1px solid rgba(255,244,222,.45);transform:rotate(calc(var(--r,0)*var(--d)*1deg))}
 .art.a i{border-radius:50%}.art.b i{border-radius:14%}.art.c i{border-radius:50% 8% 50% 8%}
 @media(max-width:760px){.hs{height:auto;padding:90px 18px 40px}.stk{position:static;height:auto;overflow:visible;display:block}.trk{flex-direction:column;gap:18px;padding:0;transform:none!important}.pn{flex:none;width:100%;height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:16px;padding:28px 22px}.pn.t{padding:0 0 8px}.pn.t h2{font-size:clamp(42px,13vw,72px)}.art{max-width:110px;margin:0}.pn h3{font-size:clamp(26px,7.5vw,36px)}.ghost{font-size:clamp(60px,20vw,100px)}}
+
 .jr{padding:clamp(90px,18vh,220px) clamp(18px,4vw,52px)}
 .jr h2{font-size:clamp(42px,7.5vw,110px);margin-bottom:clamp(44px,8vh,92px);text-transform:uppercase}
 .tl{position:relative;margin-left:clamp(10px,5vw,70px);padding-left:clamp(26px,5vw,70px);max-width:900px}
@@ -157,6 +121,7 @@ section{position:relative;z-index:1}
 .ev.on::before{background:var(--g1);box-shadow:0 0 0 7px rgba(255,244,222,.14)}
 .ev .d{font-size:clamp(34px,5.6vw,78px);display:block;margin-bottom:10px;text-transform:uppercase}
 .ev p{color:var(--mut);max-width:44ch;font-weight:300;font-size:17px}
+
 .ct{height:240vh}
 .cs{position:sticky;top:0;height:100svh;overflow:hidden}
 .under,.gold{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px;padding:24px}
@@ -165,6 +130,7 @@ section{position:relative;z-index:1}
 .gold h2{font-size:clamp(42px,9vw,140px);color:#4a2a0e;text-transform:uppercase}
 .gold p{max-width:38ch;font-weight:400;color:#5c3614}
 .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
 footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:32px clamp(18px,4vw,52px);border-top:1px solid var(--line);background:rgba(52,27,7,.92);backdrop-filter:blur(12px);color:var(--mut);font-size:14px}
 .ft-brand{display:flex;align-items:center;gap:14px}
 .ft-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 26%;border:1.5px solid var(--g1);padding:2px;background:#7d4a15;box-shadow:0 4px 16px rgba(0,0,0,.35)}
@@ -177,23 +143,25 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:24px;align-it
 .ft-btn:hover{background:var(--g1);color:#4a2a0e;border-color:var(--g1);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.28)}
 @media(max-width:760px){.hero h1{font-size:clamp(42px,11.8vw,74px)}footer{flex-direction:column;align-items:flex-start}.ft-actions{width:100%}.ft-btn{flex:1;justify-content:center}}
 
-/* AJUSTE PARA CELULAR: foto mais abaixo e botão do cabeçalho acima */
+/* Mantém o botão do cabeçalho acima da foto no celular */
 @media(max-width:760px){
-  .pic{
-    top:110px;
-    right:0;
-    height:min(76svh,115vw);
-    z-index:1;
-  }
-  header{z-index:50;}
+  .pic{top:110px;right:0;height:min(76svh,115vw);z-index:1}
+  header{z-index:100;padding:12px 16px}
+  header .btn{padding:12px 18px;font-size:11px;letter-spacing:.09em}
 }
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
+
 <body>
 <div id="aura"></div>
-<canvas id="gl"></canvas><div id="bar"></div><div id="cd"></div><div id="cr"></div>
+<canvas id="gl"></canvas>
+<div id="bar"></div>
+<div id="cd"></div>
+<div id="cr"></div>
 
 <header id="hd">
   <a class="logo" href="#top" aria-label="Início">TC</a>
@@ -280,22 +248,35 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:24px;align-it
 </section>
 
 <section class="jr">
-  <h2 class="gt">MINHA<br>JORNADA</h2>
-  <div class="tl" id="tl"><b></b>
-    <div class="ev"><span class="d"><span id="cnt" data-n="10">0</span>+ ANOS</span><p>De experiência em Odontologia, com foco em excelência e inovação.</p></div>
-    <div class="ev"><span class="d">ESPECIALISTA</span><p>Em Harmonização Facial e Endodontia, com tratamentos personalizados para realçar a beleza natural.</p></div>
-    <div class="ev"><span class="d">EXPERT</span><p>Em Marketing Digital e Psicologia de Vendas, capacitando profissionais a se destacarem em um mercado competitivo.</p></div>
+  <h2 class="gt">TRAJETÓRIA</h2>
+  <div class="tl" id="tl">
+    <b></b>
+    <article class="ev on">
+      <span class="d">Saúde</span>
+      <p>Uma trajetória dedicada ao cuidado, à estética e à valorização da beleza natural.</p>
+    </article>
+    <article class="ev">
+      <span class="d">Conhecimento</span>
+      <p>Formação contínua e compartilhamento de conhecimento por meio de cursos e experiências.</p>
+    </article>
+    <article class="ev">
+      <span class="d">Empreendedorismo</span>
+      <p>Estratégia, marketing e desenvolvimento de negócios para transformar ideias em resultados.</p>
+    </article>
   </div>
 </section>
 
 <section class="ct" id="ct">
   <div class="cs">
-    <div class="under"><h2>VAMOS<br>CONVERSAR</h2></div>
+    <div class="under">
+      <h2>Vamos conversar?</h2>
+      <p>O próximo passo para realçar sua beleza e desenvolver seus projetos começa aqui.</p>
+    </div>
     <div class="gold" id="gold">
-      <h2>ESTOU<br>PRONTA.</h2>
-      <p>Escolha o seu caminho e fale direto com a Dra. Thamara pelo WhatsApp.</p>
+      <h2>SEU PRÓXIMO PASSO</h2>
+      <p>Entre em contato e descubra como podemos construir esse caminho juntas.</p>
       <div class="row">
-        <a class="btn k mg" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener">Agende sua avaliação</a>
+        <a class="btn k" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener">Fale comigo</a>
       </div>
     </div>
   </div>
@@ -303,21 +284,15 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:24px;align-it
 
 <footer>
   <div class="ft-brand">
-    <img class="pi ft-avatar" alt="Dra. Thamara Cordeiro">
+    <img class="ft-avatar" src="Foto Sentada.png" alt="Dra. Thamara Cordeiro">
     <div class="ft-info">
-      <strong>DRA. THAMARA CORDEIRO</strong>
-      <span>Harmonização Facial • Odontologia • Mentoria</span>
+      <strong>Dra. Thamara Cordeiro</strong>
+      <span>Dentista • Empreendedora</span>
     </div>
   </div>
   <div class="ft-actions">
-    <a class="ft-btn mg" href="https://www.instagram.com/drathamaracordeiro/" target="_blank" rel="noopener" aria-label="Instagram Dra. Thamara Cordeiro">
-      <img class="pi mini-pic" alt="">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-      <span>Instagram</span>
-    </a>
-    <a class="ft-btn mg" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener" aria-label="WhatsApp Dra. Thamara Cordeiro">
-      <img class="pi mini-pic" alt="">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    <a class="ft-btn" href="https://api.whatsapp.com/send/?phone=553898561797" target="_blank" rel="noopener">
+      <img class="mini-pic" src="Foto Sentada.png" alt="">
       <span>WhatsApp</span>
     </a>
   </div>
@@ -342,17 +317,26 @@ const ab = $('#ab');
 ab.innerHTML = ab.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 const W_ = $$('.w');
 
+/* Mapeamento facial: coordenadas na escala da foto original (1440x1902) */
 const sv = $('#sv');
 const NS = 'http://www.w3.org/2000/svg';
+
 function el(tag, attrs = {}, parent = sv) {
   const n = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   parent.appendChild(n);
   return n;
 }
+
 const DASH = { pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 };
 
-const FC = el('ellipse', { cx: 770, cy: 675, rx: 268, ry: 395, fill: 'none', stroke: 'rgba(255,244,222,.55)', 'stroke-width': 2, ...DASH });
+const FC = el('ellipse', {
+  cx: 770, cy: 675, rx: 268, ry: 395,
+  fill: 'none',
+  stroke: 'rgba(255,244,222,.55)',
+  'stroke-width': 2,
+  ...DASH
+});
 
 const lineDefs = [
   { x1: 520, y1: 555, x2: 1010, y2: 555 },
@@ -362,7 +346,13 @@ const lineDefs = [
   { x1: 620, y1: 612, x2: 745, y2: 778 },
   { x1: 880, y1: 612, x2: 745, y2: 778 }
 ];
-const FL = lineDefs.map(d => el('line', { ...d, stroke: 'rgba(255,244,222,.42)', 'stroke-width': 1.5, ...DASH }));
+
+const FL = lineDefs.map(d => el('line', {
+  ...d,
+  stroke: 'rgba(255,244,222,.42)',
+  'stroke-width': 1.5,
+  ...DASH
+}));
 
 const pointDefs = [
   { cx: 745, cy: 575, label: 'Glabela' },
@@ -372,18 +362,51 @@ const pointDefs = [
   { cx: 752, cy: 905, label: 'Lábios' },
   { cx: 765, cy: 1045, label: 'Mento' }
 ];
+
 const FD = pointDefs.map(p => {
   const g = el('g', { opacity: 0 });
-  el('circle', { cx: p.cx, cy: p.cy, r: 16, fill: 'none', stroke: 'rgba(255,244,222,.45)', 'stroke-width': 1.2, class: 'pg' }, g);
+  el('circle', {
+    cx: p.cx, cy: p.cy, r: 16,
+    fill: 'none',
+    stroke: 'rgba(255,244,222,.45)',
+    'stroke-width': 1.2,
+    class: 'pg'
+  }, g);
   el('circle', { cx: p.cx, cy: p.cy, r: 6, fill: '#fff4de' }, g);
   return g;
 });
 
-const curveDefs = ['M540 565 Q745 505 975 560', 'M530 750 Q750 700 990 745', 'M655 905 Q755 880 865 905'];
-const PL = curveDefs.map(d => el('path', { d, fill: 'none', stroke: 'rgba(241,212,164,.7)', 'stroke-width': 2, ...DASH, opacity: 0 }));
+const curveDefs = [
+  'M540 565 Q745 505 975 560',
+  'M530 750 Q750 700 990 745',
+  'M655 905 Q755 880 865 905'
+];
+
+const PL = curveDefs.map(d => el('path', {
+  d,
+  fill: 'none',
+  stroke: 'rgba(241,212,164,.7)',
+  'stroke-width': 2,
+  ...DASH,
+  opacity: 0
+}));
 
 const PT = pointDefs.map(p => {
-  const t = el('text', { x: p.cx + (p.l ? -26 : 26), y: p.cy - 14, 'text-anchor': p.l ? 'end' : 'start', fill: '#fffaf0', stroke: 'rgba(45,22,5,.55)', 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke', 'font-family': "'Plus Jakarta Sans', system-ui, sans-serif", 'font-weight': '600', 'font-size': 28, 'letter-spacing': '4', opacity: 0 });
+  const t = el('text', {
+    x: p.cx + (p.l ? -26 : 26),
+    y: p.cy - 14,
+    'text-anchor': p.l ? 'end' : 'start',
+    fill: '#fffaf0',
+    stroke: 'rgba(45,22,5,.55)',
+    'stroke-width': 5,
+    'stroke-linejoin': 'round',
+    'paint-order': 'stroke',
+    'font-family': "'Plus Jakarta Sans', system-ui, sans-serif",
+    'font-weight': '600',
+    'font-size': 28,
+    'letter-spacing': '4',
+    opacity: 0
+  });
   t.textContent = p.label.toUpperCase();
   return t;
 });
@@ -391,7 +414,13 @@ const PT = pointDefs.map(p => {
 const MK = pointDefs.map(p => {
   const g = el('g', { opacity: 0 });
   [[-18,0,-8,0],[8,0,18,0],[0,-18,0,-8],[0,8,0,18]].forEach(([a,b,c,d]) =>
-    el('line', { x1: p.cx + a, y1: p.cy + b, x2: p.cx + c, y2: p.cy + d, stroke: '#fff4de', 'stroke-width': 1.5 }, g));
+    el('line', {
+      x1: p.cx + a, y1: p.cy + b,
+      x2: p.cx + c, y2: p.cy + d,
+      stroke: '#fff4de',
+      'stroke-width': 1.5
+    }, g)
+  );
   return g;
 });
 
@@ -401,147 +430,289 @@ const hud = $('#hud');
 const scan = $('#scan');
 const pic = $('#pic');
 
-const cv = $('#gl'), g = cv.getContext('2d'), N = 702, PHI = 2.39996;
+/* Nuvem de pontos dourada em canvas */
+const cv = $('#gl');
+const g = cv.getContext('2d');
+const N = 702;
+const PHI = 2.39996;
+
 let W, H, DP = Math.min(devicePixelRatio || 1, 2);
-const S = [[], [], [], []], cur = new Float32Array(N * 3);
+const S = [[], [], [], []];
+const cur = new Float32Array(N * 3);
+
 for (let i = 0; i < N; i++) {
-  const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = i * PHI;
+  const y = 1 - 2 * (i + .5) / N;
+  const r = Math.sqrt(1 - y * y);
+  const th = i * PHI;
+
   S[0].push([Math.cos(th) * r, y, Math.sin(th) * r]);
-  const u = i * PHI, v = i * 5.3, R = .72 + .3 * Math.cos(v);
+
+  const u = i * PHI;
+  const v = i * 5.3;
+  const R = .72 + .3 * Math.cos(v);
   S[1].push([R * Math.cos(u), .33 * Math.sin(v), R * Math.sin(u)]);
-  const t = i / N * Math.PI * 9, s = i % 2 ? Math.PI : 0;
+
+  const t = i / N * Math.PI * 9;
+  const s = i % 2 ? Math.PI : 0;
   S[2].push([Math.cos(t + s) * .55, (i / N - .5) * 2.4, Math.sin(t + s) * .55]);
-  const gx = ((i % 27) / 26 - .5) * 2.4, gz = (Math.floor(i / 27) / 26 - .5) * 2.4;
+
+  const gx = ((i % 27) / 26 - .5) * 2.4;
+  const gz = (Math.floor(i / 27) / 26 - .5) * 2.4;
   S[3].push([gx, Math.sin(gx * 3 + gz * 2) * .22 - .05, gz]);
 }
-const rs = () => { W = innerWidth; H = innerHeight; cv.width = W * DP; cv.height = H * DP; };
+
+const rs = () => {
+  W = innerWidth;
+  H = innerHeight;
+  cv.width = W * DP;
+  cv.height = H * DP;
+};
+
 addEventListener('resize', rs);
 rs();
-const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-let sy = 0, vel = 0, mx = -99, my = -99, rx = 0, ry = 0, lastY = 0;
-const mq = $('#mq'), hh = $('#hh'), hs = $('#hs'), trk = $('#trk'), tl = $('#tl'), ev = $$('.ev'), ct = $('#ct'), gold = $('#gold'), arts = $$('.art');
+const ease = x => x < .5
+  ? 4 * x * x * x
+  : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+let sy = 0, vel = 0, mx = -99, my = -99, rx = 0, ry = 0;
+let lastFrame = 0;
+
+const mq = $('#mq');
+const hh = $('#hh');
+const hs = $('#hs');
+const trk = $('#trk');
+const tl = $('#tl');
+const ev = $$('.ev');
+const ct = $('#ct');
+const gold = $('#gold');
+const arts = $$('.art');
+
+const PROGRESS_BAR = $('#bar');
+const HEADER = $('#hd');
+const LETTERS = $$('.c');
+const AN_SECTION = $('#an');
+const CURSOR_DOT = $('#cd');
+const CURSOR_RING = $('#cr');
+
 let done = 0;
 
 function tick(t) {
-  const ty = scrollY, max = document.documentElement.scrollHeight - innerHeight, p = max ? cl(ty / max) : 0;
-  sy += (ty - sy) * .1;
-  vel = ty - sy;
-  $('#bar').style.transform = `scaleX(${p})`;
-  $('#hd').classList.toggle('hide', ty > lastY && ty > 200);
-  lastY = ty;
+  const ty = window.scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? cl(ty / max) : 0;
 
+  /* Suaviza a leitura da rolagem */
+  sy += (ty - sy) * (RM ? 1 : .16);
+  vel = ty - sy;
+
+  PROGRESS_BAR.style.transform = `scaleX(${p})`;
+  HEADER.classList.toggle('scrolled', ty > 24);
+
+  /* Partículas de fundo */
   g.setTransform(DP, 0, 0, DP, 0, 0);
   g.clearRect(0, 0, W, H);
-  const f = p * 3, a = Math.min(2, Math.floor(f)), b = a + 1, e = ease(f - a);
+
+  const f = p * 3;
+  const a = Math.min(2, Math.floor(f));
+  const b = a + 1;
+  const e = ease(f - a);
+
   const sc = Math.min(W, H) * (W < 700 ? .7 : .82);
   const cx = W * (.5 + (W < 700 ? 0 : .24) * Math.cos(p * Math.PI * 2.4));
   const cy = H * (.5 + .08 * Math.sin(p * 9));
-  const ang = t * .00022 + sy * .0016, ca = Math.cos(ang), sa = Math.sin(ang);
-  const tilt = .4 + Math.sin(p * 6) * .3 + ry * .0006, ct_ = Math.cos(tilt), st = Math.sin(tilt);
+
+  const ang = t * .00022 + sy * .0016;
+  const ca = Math.cos(ang);
+  const sa = Math.sin(ang);
+
+  const tilt = .4 + Math.sin(p * 6) * .3 + ry * .0006;
+  const ct_ = Math.cos(tilt);
+  const st = Math.sin(tilt);
 
   for (let i = 0; i < N; i++) {
-    const A = S[a][i], B = S[Math.min(3, b)][i];
+    const A = S[a][i];
+    const B = S[Math.min(3, b)][i];
+
     for (let k = 0; k < 3; k++) {
       const tg = A[k] + (B[k] - A[k]) * e;
       cur[i * 3 + k] += (tg - cur[i * 3 + k]) * .07;
     }
-    let X = cur[i * 3], Y = cur[i * 3 + 1] + Math.sin(t * .001 + i) * .01, Z = cur[i * 3 + 2];
-    const x1 = X * ca - Z * sa, z1 = X * sa + Z * ca, y2 = Y * ct_ - z1 * st, z2 = Y * st + z1 * ct_;
-    const k = sc / (z2 + 3.2), px = cx + x1 * k, py = cy + y2 * k, d = cl((z2 + 1.2) / 2.4);
+
+    let X = cur[i * 3];
+    let Y = cur[i * 3 + 1] + Math.sin(t * .001 + i) * .01;
+    let Z = cur[i * 3 + 2];
+
+    const x1 = X * ca - Z * sa;
+    const z1 = X * sa + Z * ca;
+    const y2 = Y * ct_ - z1 * st;
+    const z2 = Y * st + z1 * ct_;
+
+    const k = sc / (z2 + 3.2);
+    const px = cx + x1 * k;
+    const py = cy + y2 * k;
+    const d = cl((z2 + 1.2) / 2.4);
+
     g.globalAlpha = .2 + .6 * (1 - d);
     g.fillStyle = d < .5 ? '#fff4de' : '#f1d4a4';
     g.beginPath();
     g.arc(px, py, (.6 + 1.8 * (1 - d)) * (W < 700 ? .8 : 1), 0, 7);
     g.fill();
   }
+
   g.globalAlpha = 1;
 
   const hp = RM ? 0 : sy;
   hh.style.transform = `translateY(${-hp * .18}px)`;
   hh.style.opacity = cl(1 - sy / (innerHeight * .9));
-  $$('.c').forEach(c => {
+
+  LETTERS.forEach(c => {
     const k = +c.dataset.k;
     c.style.transform = `translateY(${hp * k * .5}px) rotate(${hp * k * .04}deg) scale(${1 + hp * .0004})`;
   });
 
   mq.style.transform = `translateX(${-((sy * .7 + t * .03) % (mq.scrollWidth / 3))}px) skewX(${cl(-vel * .12, -14, 14)}deg)`;
 
-  const ar = ab.getBoundingClientRect(), ap = cl((innerHeight * .82 - ar.top) / (ar.height + innerHeight * .35)), n = W_.length;
+  const ar = ab.getBoundingClientRect();
+  const ap = cl((innerHeight * .82 - ar.top) / (ar.height + innerHeight * .35));
+  const n = W_.length;
   W_.forEach((w, i) => w.style.opacity = cl(ap * (n + 4) - i, .22, 1));
 
-  const hr = hs.getBoundingClientRect(), den = hr.height - innerHeight;
+  const hr = hs.getBoundingClientRect();
+  const den = hr.height - innerHeight;
   const hp2 = den > 0 ? cl(-hr.top / den) : cl((innerHeight - hr.top) / (hr.height + innerHeight));
+
   trk.style.transform = `translateX(${-hp2 * (trk.scrollWidth - innerWidth)}px)`;
   arts.forEach(x => x.style.setProperty('--r', hp2 * 360));
 
   const tr = tl.getBoundingClientRect();
   tl.style.setProperty('--p', cl((innerHeight * .6 - tr.top) / tr.height));
   ev.forEach(x => x.classList.toggle('on', x.getBoundingClientRect().top < innerHeight * .62));
+
   if (!done && ev[0].classList.contains('on')) {
     done = 1;
-    const c = $('#cnt'), n0 = performance.now();
+    const c = $('#cnt');
+    const n0 = performance.now();
+
     const step = q => {
       const k = Math.min(1, (q - n0) / 1400);
       c.textContent = Math.round(10 * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(step);
     };
+
     requestAnimationFrame(step);
   }
 
-  const cr = ct.getBoundingClientRect(), cp = cl(-cr.top / (cr.height - innerHeight) * 1.6);
+  const cr = ct.getBoundingClientRect();
+  const cp = cl(-cr.top / (cr.height - innerHeight) * 1.6);
   gold.style.clipPath = `circle(${ease(cp) * Math.hypot(innerWidth, innerHeight) * .56}px at 50% 50%)`;
 
-  const ar_ = $('#an').getBoundingClientRect(), ap_ = cl(-ar_.top / (ar_.height - innerHeight)), sg = (a, b) => cl((ap_ - a) / (b - a));
+  /* Mapeamento facial com progresso suavizado e duração reduzida */
+  const anTop = AN_SECTION.getBoundingClientRect().top + ty;
+  const anRange = Math.max(1, AN_SECTION.offsetHeight - innerHeight);
+  const ap_ = cl((sy - anTop) / anRange);
+  const sg = (a, b) => cl((ap_ - a) / (b - a));
+
   FC.setAttribute('stroke-dashoffset', 1 - sg(0, .12));
-  FL.forEach((l, i) => l.setAttribute('stroke-dashoffset', 1 - cl(sg(.05, .4) * 1.8 - i / FL.length * .8)));
-  FD.forEach((d, i) => d.setAttribute('opacity', cl(sg(.05, .4) * 1.8 - i / FD.length * .8)));
+
+  FL.forEach((l, i) =>
+    l.setAttribute('stroke-dashoffset', 1 - cl(sg(.05, .4) * 1.8 - i / FL.length * .8))
+  );
+
+  FD.forEach((d, i) =>
+    d.setAttribute('opacity', cl(sg(.05, .4) * 1.8 - i / FD.length * .8))
+  );
+
   PL.forEach((l, i) => {
     const v = cl(sg(.34, .6) * 1.6 - i * .12);
     l.setAttribute('stroke-dashoffset', 1 - v);
     l.setAttribute('opacity', v);
   });
+
   PT.forEach(t => t.setAttribute('opacity', sg(.45, .62)));
-  MK.forEach((m, i) => m.setAttribute('opacity', cl(sg(.64, .96) * MK.length * .95 - i)));
+
+  MK.forEach((m, i) =>
+    m.setAttribute('opacity', cl(sg(.64, .96) * MK.length * .95 - i))
+  );
 
   scan.style.top = (sg(0, .5) * 122) + '%';
   scan.style.opacity = ap_ > .005 && ap_ < .5 ? 1 : 0;
+
   const ph = ap_ < .34 ? 0 : ap_ < .64 ? 1 : 2;
   const pv = ph == 0 ? sg(0, .34) : ph == 1 ? sg(.34, .64) : sg(.64, .96);
+
   phs.forEach((l, i) => l.classList.toggle('on', i == ph));
   hud.textContent = PN[ph] + ' ' + Math.round(pv * 100) + '%';
 
   const mxx = mx > -90 ? (mx - innerWidth / 2) : 0;
   const myy = mx > -90 ? (my - innerHeight / 2) : 0;
+
   pic.style.transform = `translate3d(${-mxx * .014}px,${sy * .14 - myy * .01}px,0) scale(${1 + sy * .00015})`;
   pic.style.opacity = cl(1 - sy / (innerHeight * 1.05));
 
   rx += (mx - rx) * .18;
   ry += (my - ry) * .18;
+
   if (mx > -90) {
-    $('#cd').style.transform = `translate(${mx}px,${my}px)`;
-    $('#cr').style.transform = `translate(${rx}px,${ry}px)`;
+    CURSOR_DOT.style.transform = `translate(${mx}px,${my}px)`;
+    CURSOR_RING.style.transform = `translate(${rx}px,${ry}px)`;
   }
+
   requestAnimationFrame(tick);
 }
+
 requestAnimationFrame(tick);
 
+/* Efeito magnético apenas nos botões fora do cabeçalho */
 addEventListener('pointermove', e => {
   mx = e.clientX;
   my = e.clientY;
-  $('#cr').classList.toggle('h', !!e.target.closest('a,button'));
+
+  CURSOR_RING.classList.toggle('h', !!e.target.closest('a,button'));
+
   $$('.mg').forEach(m => {
+    if (m.closest('header')) return;
+
     const r = m.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width / 2);
     const dy = e.clientY - (r.top + r.height / 2);
-    m.style.transform = Math.hypot(dx, dy) < 90 ? `translate(${dx * .25}px,${dy * .35}px)` : '';
+
+    m.style.transform = Math.hypot(dx, dy) < 90
+      ? `translate(${dx * .25}px,${dy * .35}px)`
+      : '';
   });
 });
 
+/* Imagens do site */
 const FOTO_DRA = 'foto-thamara.webp';
 $$('img.pi').forEach(i => { i.src = FOTO_DRA; });
+
 const FOTO_CAPA = 'Foto Sentada.png';
 $$('img.pc').forEach(i => { i.src = FOTO_CAPA; });
 </script>
+
+<script>
+/* Bloqueio de zoom em dispositivos compatíveis */
+(function(){
+  const stopZoom = e => e.preventDefault();
+
+  ['gesturestart','gesturechange','gestureend'].forEach(type =>
+    document.addEventListener(type, stopZoom, { passive: false })
+  );
+
+  document.addEventListener('touchmove', e => {
+    if (e.touches && e.touches.length > 1) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  document.addEventListener('wheel', e => {
+    if (e.ctrlKey) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+})();
+</script>
+
 </body>
 </html>
