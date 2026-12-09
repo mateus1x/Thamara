@@ -101,18 +101,18 @@ section{position:relative;z-index:1;max-width:100%;overflow-x:clip}
 .w{opacity:.22;transition:opacity .15s}
 
 .an{height:190vh}
-.ast{position:sticky;top:0;height:100svh;width:100%;max-width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,5vw,84px);padding:0 clamp(18px,6vw,110px)}
+.ast{position:sticky;top:0;height:100svh;width:100%;max-width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,5vw,84px);padding:0 clamp(18px,6vw,110px);transform:translateZ(0);backface-visibility:hidden}
 .atx h2{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(32px,5vw,74px);margin-bottom:clamp(22px,4vh,42px);text-transform:uppercase;letter-spacing:.08em;line-height:1.12;color:#fffdf8;text-shadow:0 3px 18px rgba(35,14,2,.45),0 0 24px rgba(255,232,175,.28)}
 .atx ol{list-style:none;padding:0;margin-bottom:34px;display:grid;gap:18px}
-.atx li{padding-left:22px;border-left:1px solid var(--line);opacity:.32;transition:opacity .5s,border-color .5s}
+.atx li{padding-left:22px;border-left:1px solid var(--line);opacity:.32;transition:opacity .45s ease,border-color .45s ease}
 .atx li.on{opacity:1;border-color:var(--g1)}
 .atx li b{display:block;font:600 clamp(16px,1.7vw,21px) 'Cinzel',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:4px}
 .atx li span{color:var(--mut);font-size:15px;font-weight:300}
-.stage{position:relative;height:min(82svh,124vw);max-width:100%;aspect-ratio:1440/1500;overflow:hidden}
-.stage img{position:absolute;left:0;top:-13.333%;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%)}
-.stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-.scan{position:absolute;left:0;right:0;height:20%;z-index:3;transform:translateY(-100%);background:linear-gradient(transparent,rgba(255,244,222,.26));border-bottom:1px solid var(--g1);pointer-events:none;opacity:0}
-.hud{position:absolute;z-index:4;top:14px;left:16px;font:600 11px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g1);background:rgba(65,35,10,.68);backdrop-filter:blur(6px);padding:7px 15px;border-radius:99px;border:1px solid var(--line)}
+.stage{position:relative;height:min(82svh,124vw);max-width:100%;aspect-ratio:1440/1500;overflow:hidden;transform:translateZ(0);backface-visibility:hidden}
+.stage img{position:absolute;left:0;top:-13.333%;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 100%);backface-visibility:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;transform:translateZ(0);backface-visibility:hidden}
+.scan{position:absolute;left:0;right:0;height:20%;z-index:3;top:0;transform:translate3d(0,-100%,0);background:linear-gradient(transparent,rgba(255,244,222,.26));border-bottom:1px solid var(--g1);pointer-events:none;opacity:0;will-change:transform,opacity}
+.hud{position:absolute;z-index:4;top:14px;left:16px;font:600 11px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--g1);background:rgba(65,35,10,.78);padding:7px 15px;border-radius:99px;border:1px solid var(--line)}
 @media(max-width:760px){
   .ast{grid-template-columns:1fr;align-content:center;gap:14px;padding-top:64px}
   .stage{height:46svh;max-width:100%;aspect-ratio:1440/1500;justify-self:center;margin-inline:auto}
@@ -522,6 +522,8 @@ const CURSOR_DOT = $('#cd');
 const CURSOR_RING = $('#cr');
 
 let done = 0;
+let lastAnKey = '';
+let lastPhase = -1;
 
 function tick(t) {
   const vw = document.documentElement.clientWidth || innerWidth;
@@ -531,7 +533,7 @@ function tick(t) {
   const p = max > 0 ? cl(ty / max) : 0;
 
   /* Suaviza a leitura da rolagem */
-  sy += (ty - sy) * (RM ? 1 : .16);
+  sy += (ty - sy) * (RM ? 1 : .24);
   vel = ty - sy;
 
   PROGRESS_BAR.style.transform = `scaleX(${p})`;
@@ -642,42 +644,54 @@ function tick(t) {
   const cp = cl(-cr.top / Math.max(1, cr.height - innerHeight) * 1.6);
   gold.style.clipPath = `circle(${ease(cp) * Math.hypot(vw, innerHeight) * .56}px at 50% 50%)`;
 
-  /* Mapeamento facial com progresso suavizado e duração reduzida */
+  /* Mapeamento facial atualizado apenas quando o progresso muda */
   const anTop = AN_SECTION.getBoundingClientRect().top + ty;
   const anRange = Math.max(1, AN_SECTION.offsetHeight - innerHeight);
-  const ap_ = cl((sy - anTop) / anRange);
-  const sg = (a, b) => cl((ap_ - a) / (b - a));
-
-  FC.setAttribute('stroke-dashoffset', 1 - sg(0, .12));
-
-  FL.forEach((l, i) =>
-    l.setAttribute('stroke-dashoffset', 1 - cl(sg(.05, .4) * 1.8 - i / FL.length * .8))
-  );
-
-  FD.forEach((d, i) =>
-    d.setAttribute('opacity', cl(sg(.05, .4) * 1.8 - i / FD.length * .8))
-  );
-
-  PL.forEach((l, i) => {
-    const v = cl(sg(.34, .6) * 1.6 - i * .12);
-    l.setAttribute('stroke-dashoffset', 1 - v);
-    l.setAttribute('opacity', v);
-  });
-
-  PT.forEach(t => t.setAttribute('opacity', sg(.45, .62)));
-
-  MK.forEach((m, i) =>
-    m.setAttribute('opacity', cl(sg(.64, .96) * MK.length * .95 - i))
-  );
-
-  scan.style.top = (sg(0, .5) * 122) + '%';
-  scan.style.opacity = ap_ > .005 && ap_ < .5 ? 1 : 0;
-
+  const rawAp = cl((sy - anTop) / anRange);
+  const ap_ = Math.round(rawAp * 1000) / 1000;
   const ph = ap_ < .34 ? 0 : ap_ < .64 ? 1 : 2;
+  const sg = (a, b) => cl((ap_ - a) / (b - a));
   const pv = ph == 0 ? sg(0, .34) : ph == 1 ? sg(.34, .64) : sg(.64, .96);
+  const pct = Math.round(pv * 100);
+  const anKey = `${ap_}|${ph}|${pct}`;
 
-  phs.forEach((l, i) => l.classList.toggle('on', i == ph));
-  hud.textContent = PN[ph] + ' ' + Math.round(pv * 100) + '%';
+  if (anKey !== lastAnKey) {
+    lastAnKey = anKey;
+
+    FC.setAttribute('stroke-dashoffset', (1 - sg(0, .12)).toFixed(3));
+
+    FL.forEach((l, i) =>
+      l.setAttribute('stroke-dashoffset', (1 - cl(sg(.05, .4) * 1.8 - i / FL.length * .8)).toFixed(3))
+    );
+
+    FD.forEach((d, i) =>
+      d.setAttribute('opacity', cl(sg(.05, .4) * 1.8 - i / FD.length * .8).toFixed(3))
+    );
+
+    PL.forEach((l, i) => {
+      const v = cl(sg(.34, .6) * 1.6 - i * .12);
+      l.setAttribute('stroke-dashoffset', (1 - v).toFixed(3));
+      l.setAttribute('opacity', v.toFixed(3));
+    });
+
+    PT.forEach(t => t.setAttribute('opacity', sg(.45, .62).toFixed(3)));
+
+    MK.forEach((m, i) =>
+      m.setAttribute('opacity', cl(sg(.64, .96) * MK.length * .95 - i).toFixed(3))
+    );
+
+    const scanY = (sg(0, .5) * 122).toFixed(1);
+    const scanVis = ap_ > .005 && ap_ < .5 ? 1 : 0;
+    scan.style.transform = `translate3d(0,${scanY}%,0)`;
+    scan.style.opacity = scanVis;
+
+    if (ph !== lastPhase) {
+      lastPhase = ph;
+      phs.forEach((l, i) => l.classList.toggle('on', i === ph));
+    }
+
+    hud.textContent = `${PN[ph]} ${pct}%`;
+  }
 
   const mxx = (!isMob && mx > -90) ? (mx - vw / 2) : 0;
   const myy = (!isMob && mx > -90) ? (my - innerHeight / 2) : 0;
