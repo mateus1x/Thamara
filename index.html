@@ -24,6 +24,25 @@ p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.28)}
 :focus-visible{outline:2px solid var(--g1);outline-offset:4px}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.65}
 #bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--g3),var(--g1));z-index:70}
+
+/* Faixa inferior sutil: transparência + desfoque para sugerir continuidade */
+.bottom-glass{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:clamp(54px,8vh,88px);
+  z-index:45;
+  pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(101,56,14,0) 0%,
+    rgba(101,56,14,.07) 38%,
+    rgba(75,39,9,.20) 100%);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 30%,#000 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 30%,#000 100%);
+}
 #cd,#cr{position:fixed;left:0;top:0;pointer-events:none;z-index:80;border-radius:50%;display:none}
 #cd{width:6px;height:6px;margin:-3px;background:var(--g1)}
 #cr{width:40px;height:40px;margin:-20px;border:1px solid rgba(255,244,222,.55);transition:width .3s,height .3s,margin .3s,background .3s}
@@ -160,6 +179,7 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:24px;align-it
 <div id="aura"></div>
 <canvas id="gl"></canvas>
 <div id="bar"></div>
+<div class="bottom-glass" aria-hidden="true"></div>
 <div id="cd"></div>
 <div id="cr"></div>
 
