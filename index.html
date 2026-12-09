@@ -43,6 +43,35 @@ p,small,.lead{text-shadow:0 1px 12px rgba(45,22,5,.28)}
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 30%,#000 100%);
   mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.28) 30%,#000 100%);
 }
+.scroll-hint{
+  position:fixed;
+  left:50%;
+  bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  z-index:55;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(42,20,4,.72);
+  border:1px solid rgba(255,244,222,.42);
+  backdrop-filter:blur(8px);
+  color:var(--g1);
+  text-decoration:none;
+  font:600 11px 'Cinzel',serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  box-shadow:0 6px 18px rgba(25,11,2,.35);
+  transition:opacity .35s ease,transform .35s ease;
+  animation:hintFloat 2.4s ease-in-out infinite;
+}
+.scroll-hint svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+.scroll-hint.hide{opacity:0;pointer-events:none;transform:translate(-50%,10px)}
+@keyframes hintFloat{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-4px)}
+}
 #cd,#cr{position:fixed;left:0;top:0;pointer-events:none;z-index:80;border-radius:50%;display:none}
 #cd{width:6px;height:6px;margin:-3px;background:var(--g1)}
 #cr{width:40px;height:40px;margin:-20px;border:1px solid rgba(255,244,222,.55);transition:width .3s,height .3s,margin .3s,background .3s}
@@ -188,6 +217,10 @@ footer{position:relative;z-index:2;width:100%;overflow-x:hidden;display:flex;fle
 <canvas id="gl"></canvas>
 <div id="bar"></div>
 <div class="bottom-glass" aria-hidden="true"></div>
+<a class="scroll-hint" id="scrollHint" href="#an" aria-label="Rolar para ver mais">
+  <span>Continue descendo</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</a>
 <div id="cd"></div>
 <div id="cr"></div>
 
@@ -528,6 +561,7 @@ const LETTERS = $$('.c');
 const AN_SECTION = $('#an');
 const CURSOR_DOT = $('#cd');
 const CURSOR_RING = $('#cr');
+const scrollHint = $('#scrollHint');
 
 let done = 0;
 let anSmooth = 0;
@@ -547,6 +581,7 @@ function tick(t) {
 
   PROGRESS_BAR.style.transform = `scaleX(${p})`;
   HEADER.classList.toggle('scrolled', ty > 24);
+  if (scrollHint) scrollHint.classList.toggle('hide', ty > 60);
 
   /* Partículas de fundo */
   g.setTransform(DP, 0, 0, DP, 0, 0);
