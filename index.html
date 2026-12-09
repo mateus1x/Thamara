@@ -52,6 +52,52 @@ section{position:relative;z-index:1}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 55% at 45% 68%,rgba(255,238,196,.24),transparent 70%);pointer-events:none}
 .hero small{color:var(--mut);font-size:16px;font-weight:300;max-width:40ch;display:block;margin:20px 0 30px}
 .hero h1{font-size:clamp(46px,11vw,164px);display:flex;flex-direction:column;text-transform:uppercase;letter-spacing:.06em;line-height:1.02}
+  /* Mais contraste no nome e na descrição */
+.hero h1 span.sp{
+  position:relative;
+  isolation:isolate;
+  color:#fffdf7;
+  text-shadow:
+    0 3px 10px rgba(35,14,2,.75),
+    0 0 22px rgba(35,14,2,.45);
+}
+
+.hero h1 span.sp::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-5px -12px;
+  border-radius:8px;
+  background:linear-gradient(
+    90deg,
+    rgba(54,29,10,.30),
+    rgba(54,29,10,.12) 75%,
+    transparent
+  );
+  filter:blur(9px);
+}
+
+.hero small{
+  position:relative;
+  isolation:isolate;
+  color:#fffaf0;
+  text-shadow:0 2px 5px rgba(35,14,2,.85);
+}
+
+.hero small::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-7px -12px;
+  border-radius:8px;
+  background:linear-gradient(
+    90deg,
+    rgba(54,29,10,.28),
+    rgba(54,29,10,.10) 80%,
+    transparent
+  );
+  filter:blur(9px);
+}
 .hero h1 span.sp{display:block;white-space:nowrap;text-transform:uppercase}
 .dra{font:600 clamp(15px,1.5vw,20px) 'Cinzel',serif;color:#fff6e0;letter-spacing:.34em;text-transform:uppercase;margin-bottom:8px;text-shadow:0 2px 14px rgba(35,15,2,.55)}
 .c{display:inline-block;color:#fffdf7;text-transform:uppercase;text-shadow:0 2px 18px rgba(35,14,2,.55),0 0 28px rgba(255,234,178,.42),-0.5px -0.5px 0 rgba(255,255,255,.35);animation:rise 1.2s cubic-bezier(.2,.9,.2,1) both}
